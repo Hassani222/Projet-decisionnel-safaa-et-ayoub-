@@ -1,0 +1,20 @@
+{
+  "name": "bikeflow-gbfs-information",
+  "config": {
+    "connector.class": "com.github.castorm.kafka.connect.http.HttpSourceConnector",
+    "tasks.max": "1",
+    "kafka.topic": "gbfs.station_information",
+    "http.request.url": "https://gbfs.citibikenyc.com/gbfs/en/station_information.json",
+    "http.request.method": "GET",
+    "http.request.headers": "Accept: application/json, User-Agent: bikeflow-student-project/1.0",
+    "http.response.list.pointer": "/data/stations",
+    "http.response.record.offset.pointer": "key=/station_id",
+    "http.offset.initial": "timestamp=1970-01-01T00:00:00Z",
+    "http.timer.interval.millis": "21600000",
+    "http.timer.catchup.interval.millis": "21600000",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false"
+  }
+}

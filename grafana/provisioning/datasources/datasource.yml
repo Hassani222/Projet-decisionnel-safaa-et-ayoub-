@@ -1,0 +1,16 @@
+apiVersion: 1
+datasources:
+  - name: BikeFlow Serving
+    uid: bikeflow-pg
+    type: grafana-postgresql-datasource
+    access: proxy
+    url: postgres:5432
+    user: bi_reader            # compte en LECTURE SEULE
+    isDefault: true
+    jsonData:
+      database: serving
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: false
+    secureJsonData:
+      password: $BI_PASSWORD   # injecté depuis l'environnement du conteneur (jamais écrit en clair)

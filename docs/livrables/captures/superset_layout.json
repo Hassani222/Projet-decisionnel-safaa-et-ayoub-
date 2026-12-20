@@ -1,0 +1,68 @@
+{
+  "full": {
+    "w": 1600,
+    "h": 1200
+  },
+  "boxes": [
+    {
+      "file": "superset_chart_1.png",
+      "title": "Stations vides actuellement",
+      "box": {
+        "x": 32,
+        "y": 89,
+        "width": 501.328125,
+        "height": 240
+      }
+    },
+    {
+      "file": "superset_chart_2.png",
+      "title": "Stations pleines actuellement",
+      "box": {
+        "x": 549.328125,
+        "y": 89,
+        "width": 501.328125,
+        "height": 240
+      }
+    },
+    {
+      "file": "superset_chart_3.png",
+      "title": "Erreur moyenne : modèle contre persistance",
+      "box": {
+        "x": 1066.65625,
+        "y": 89,
+        "width": 501.328125,
+        "height": 240
+      }
+    },
+    {
+      "file": "superset_chart_4.png",
+      "title": "Ruptures : les 15 quartiers les plus touchés, par heure",
+      "box": {
+        "x": 32,
+        "y": 345,
+        "width": 1536,
+        "height": 400
+      }
+    },
+    {
+      "file": "superset_chart_5.png",
+      "title": "Vélos et météo par heure",
+      "box": {
+        "x": 32,
+        "y": 761,
+        "width": 760,
+        "height": 400
+      }
+    },
+    {
+      "file": "superset_chart_6.png",
+      "title": "Stations à risque dans 30 minutes",
+      "box": {
+        "x": 808,
+        "y": 761,
+        "width": 760,
+        "height": 400
+      }
+    }
+  ]
+}

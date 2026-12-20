@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>BikeFlow · Rapport de projet</title>
+<style>
+:root{--ink:#0B1F24;--deep:#12343B;--green:#0E9F6E;--orange:#F97316;--teal:#0EA5B7;--slate:#64748B;--mint:#E7F5EF;--peach:#FEF1E7;--sky:#EEF4F8;--line:#DCE5E2;--muted:#55656D}
+@page{size:A4;margin:17mm 18mm 19mm 18mm;
+  @bottom-left{content:"BikeFlow · Rapport de projet · EMSI 2026–2027";font-family:Calibri,sans-serif;font-size:8.5pt;color:#64748B}
+  @bottom-right{content:counter(page) " / " counter(pages);font-family:Calibri,sans-serif;font-size:8.5pt;color:#64748B}}
+@page cover{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+html{font-family:Calibri,sans-serif;font-size:10.5pt;color:var(--ink);line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0}
+h1,h2,h3,.ttl{font-family:"Century Gothic",sans-serif;font-weight:700}
+h1{font-size:19pt;margin:0 0 4.5mm;color:var(--ink);break-after:avoid;line-height:1.2}
+h1 .n{color:var(--green);margin-right:2.5mm}
+.chapter{break-before:page}
+.refs{columns:2;column-gap:7mm;font-size:8.8pt;line-height:1.3;padding-left:5mm;margin:0 0 3mm}
+.refs li{break-inside:avoid;margin:0 0 1.5mm}
+.refs i{color:var(--deep)}
+.flow>h1:first-child{margin-top:8mm}
+h2{font-size:13pt;margin:6.5mm 0 2.2mm;color:var(--deep);break-after:avoid}
+h2 .n{color:var(--green);margin-right:2mm}
+h3{font-size:11pt;margin:4mm 0 1.6mm;break-after:avoid}
+p{margin:0 0 2.4mm;text-align:justify;hyphens:auto}
+ul,ol{margin:0 0 3mm;padding-left:5.5mm}
+li{margin:0 0 1.1mm}
+li::marker{color:var(--green)}
+strong{color:var(--deep)}
+figure{margin:3.5mm 0 4.5mm;break-inside:avoid}
+figure img{display:block;width:100%;border:0.3mm solid var(--line);border-radius:2mm}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:9.3pt;color:var(--muted);margin-top:1.8mm;text-align:center;line-height:1.3}
+figcaption b{color:var(--ink)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:end}
+.duo figure{margin-bottom:3mm}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9.4pt;line-height:1.3;break-inside:avoid}
+table.long{break-inside:auto}
+caption{break-after:avoid;caption-side:top;text-align:left;font-size:9.3pt;color:var(--muted);margin-bottom:1.6mm}
+caption b{color:var(--ink)}
+th{background:var(--deep);color:#fff;text-align:left;padding:1.5mm 2.2mm;font-weight:700;vertical-align:bottom}
+td{padding:1.4mm 2.2mm;border-bottom:0.25mm solid var(--line);vertical-align:top}
+tbody tr:nth-child(even) td{background:#F5F9F7}
+tr{break-inside:avoid}
+td.num,th.num{text-align:right;white-space:nowrap}
+.ok{color:#0B7A55;font-weight:700}
+.part{color:#B45309;font-weight:700}
+.box{background:var(--mint);border-radius:2.5mm;padding:3mm 4mm;margin:3mm 0 4mm;break-inside:avoid}
+.box.warn{background:var(--peach)}
+.box.sky{background:var(--sky)}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box .ttl{font-size:10.5pt;margin-bottom:1.2mm;color:var(--deep)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:2.5mm 0 4.5mm}
+.kpi{background:var(--mint);border-radius:2.5mm;padding:2.6mm 3mm;break-inside:avoid}
+.kpi b{display:block;font-family:"Century Gothic",sans-serif;font-size:16pt;color:var(--green);line-height:1.15}
+.kpi span{font-size:8.8pt;color:var(--muted);line-height:1.25;display:block;margin-top:0.8mm}
+code{font-family:Consolas,monospace;font-size:8.9pt;background:#EEF3F1;padding:0.1mm 1mm;border-radius:1mm}
+pre{font-family:Consolas,monospace;font-size:8.4pt;line-height:1.38;background:#EEF3F1;border-radius:2mm;padding:3mm 3.5mm;white-space:pre-wrap;break-inside:avoid;margin:1.5mm 0 4mm}
+pre .c{color:#5B6B73}
+.lead{font-size:11.5pt;color:var(--deep)}
+.muted{color:var(--muted)}
+.small{font-size:9.4pt}
+
+/* ---------- couverture ---------- */
+.cover{page:cover;position:relative;width:210mm;height:297mm;overflow:hidden;background:#fff}
+.cover .top{position:absolute;left:20mm;right:20mm;top:18mm;display:flex;justify-content:space-between;align-items:center}
+.cover .top img{width:72mm;height:auto}
+.cover .top .yr{font-size:10pt;color:var(--muted);text-align:right;line-height:1.35}
+.cover .mid{position:absolute;left:20mm;right:20mm;top:66mm}
+.cover .kick{font-family:"Century Gothic",sans-serif;font-size:10pt;letter-spacing:0.28em;color:var(--green);font-weight:700}
+.cover .t{font-family:"Century Gothic",sans-serif;font-size:50pt;font-weight:700;margin:3mm 0 2mm;line-height:1}
+.cover .s{font-size:15pt;color:var(--deep);max-width:150mm;line-height:1.3}
+.cover .shot{position:absolute;left:34mm;right:34mm;top:124mm}
+.cover .shot img{width:100%;border-radius:2.5mm;border:0.3mm solid var(--line);box-shadow:0 2mm 6mm rgba(11,31,36,.18)}
+.cover .foot{position:absolute;left:0;right:0;bottom:0;height:62mm;background:var(--ink);color:#fff;padding:12mm 20mm 0;box-sizing:border-box}
+.cover .foot .row{display:grid;grid-template-columns:1fr 1fr;gap:10mm}
+.cover .foot .lab{font-family:"Century Gothic",sans-serif;font-size:8.5pt;letter-spacing:0.25em;color:#34D399;font-weight:700;margin-bottom:2mm}
+.cover .foot .nm{font-size:15pt;line-height:1.35}
+.cover .foot .inst{position:absolute;left:20mm;right:20mm;bottom:9mm;font-size:9.5pt;color:#A7B4B9;display:flex;justify-content:space-between}
+
+/* ---------- sommaire ---------- */
+.toc{margin-top:2mm}
+.toc a{display:flex;align-items:baseline;color:var(--ink);text-decoration:none;margin:0 0 0.35mm;line-height:1.3}
+.toc a .d{flex:1;border-bottom:0.3mm dotted #9AA9AF;margin:0 2mm;transform:translateY(-1mm)}
+.toc a.l1{font-family:"Century Gothic",sans-serif;font-weight:700;font-size:9.8pt;margin-top:1.7mm}
+.toc a.l2{padding-left:7mm;font-size:9.4pt;color:#2B3D43}
+.lof a{display:flex;align-items:baseline;color:var(--ink);text-decoration:none;font-size:9pt;line-height:1.3;margin:0 0 0.9mm}
+.lof a .d{flex:1;border-bottom:0.3mm dotted #9AA9AF;margin:0 2mm;transform:translateY(-1mm)}
+.cols2{columns:2;column-gap:8mm}
+.cols2 a{break-inside:avoid}
+</style>
+</head>
+<body>
+
+<!-- ======================================================= COUVERTURE -->
+<section class="cover">
+  <div class="top">
+    <img src="../assets/emsi_logo.png" alt="Logo de l'EMSI">
+    <div class="yr">Année universitaire<br><b>2026 – 2027</b></div>
+  </div>
+  <div class="mid">
+    <div class="kick">RAPPORT DE PROJET · PROCESSUS DÉCISIONNEL BIG DATA</div>
+    <div class="t">BikeFlow</div>
+    <div class="s">Prévoir la disponibilité des vélos en libre-service à +30 et +60 minutes, de la donnée brute jusqu'au tableau de bord</div>
+  </div>
+  <div class="shot"><img src="../img/superset_dashboard.png" alt="Tableau de bord Superset de BikeFlow"></div>
+  <div class="foot">
+    <div class="row">
+      <div><div class="lab">RÉALISÉ PAR</div><div class="nm">Safaa HASSANI<br>Ayoub LAFDAIGUI</div></div>
+      <div><div class="lab">ENCADRÉ PAR</div><div class="nm">Mme Soukaina GOURAGUINE</div></div>
+    </div>
+    <div class="inst"><span>École Marocaine des Sciences de l'Ingénieur (EMSI)</span><span>Décembre 2026</span></div>
+  </div>
+</section>
+
+<!-- ======================================================= REMERCIEMENTS + RÉSUMÉ -->
+<section class="chapter">
+  <h1>Remerciements</h1>
+  <p>Nous remercions vivement <strong>Madame Soukaina Gouraguine</strong>, notre encadrante, pour son accompagnement, ses conseils et sa disponibilité tout au long de ce projet.</p>
+  <p>Nous remercions également l'équipe pédagogique de l'<strong>École Marocaine des Sciences de l'Ingénieur (EMSI)</strong>, qui nous a donné l'occasion de mettre en pratique, sur un cas réel, les notions du module Processus décisionnel Big Data.</p>
+
+  <h1 style="margin-top:12mm">Résumé</h1>
+  <p class="lead">BikeFlow est une plateforme Big Data qui aide à anticiper les stations de vélos en libre-service vides ou pleines.</p>
+  <p>Elle collecte en continu l'état des <strong>2&nbsp;521 stations</strong> Citi Bike de New York avec <strong>Kafka Connect</strong>, puis range les données dans un lakehouse <strong>Delta Lake</strong> en trois couches (Bronze, Silver, Gold) contrôlées par <strong>Great Expectations</strong>. Un cube analytique construit avec <strong>Spark SQL</strong> croise stations, heures, météo et quartiers. Des modèles <strong>Spark MLlib</strong> estiment le nombre de vélos disponibles 30 et 60 minutes à l'avance.</p>
+  <p><strong>Airflow</strong> orchestre la chaîne batch et l'entraînement, <strong>MLflow</strong> suit les modèles, <strong>Superset</strong> sert au pilotage métier et <strong>Grafana</strong> à la surveillance en temps réel. Les 16 services tournent avec <strong>Docker Compose</strong> sur un seul ordinateur portable, selon une <strong>architecture Lambda</strong>.</p>
+  <p>Le pipeline complet a été exécuté avec succès (12 tâches sur 12) et 8,87 millions de trajets réels ont été traités. Le modèle fonctionne et est suivi, mais il ne bat pas encore nettement la méthode de référence (la « persistance ») : il lui faut davantage d'historique réel. Ce rapport présente la démarche, l'architecture, la réalisation, les résultats vérifiés et les limites du projet.</p>
+  <div class="box sky small"><b>Mots-clés :</b> Big Data, architecture Lambda, Kafka Connect, Delta Lake, Great Expectations, Spark, MLlib, Airflow, MLflow, Superset, Grafana, RGPD.</div>
+</section>
+
+<!-- ======================================================= SOMMAIRE -->
+<section class="chapter">
+  <h1>Sommaire</h1>
+  <div class="toc"><!--TOC--></div>
+</section>
+
+
+<!-- ======================================================= 1 INTRODUCTION -->
+<section class="chapter">
+  <h1 id="s1"><span class="n">1.</span>Introduction</h1>
+  <p>Dans une grande ville, le vélo en libre-service est devenu un moyen de transport du quotidien. Son succès crée pourtant un problème simple à décrire et difficile à résoudre : <strong>les vélos ne sont pas toujours là où les usagers en ont besoin</strong>. Le matin, les stations des quartiers résidentiels se vident ; le soir, celles des quartiers d'affaires débordent.</p>
+  <p>L'opérateur peut rééquilibrer le réseau avec des camionnettes, mais il doit savoir <strong>où agir, et avant que le problème n'arrive</strong>. Les données existent : chaque station publie son état en temps réel et l'historique des trajets est public. Encore faut-il les collecter, les fiabiliser, les analyser et les transformer en décisions.</p>
+  <p>C'est l'objet de <strong>BikeFlow</strong>, réalisé dans le cadre du module <em>Processus décisionnel Big Data</em> de l'EMSI. Le projet couvre toute la chaîne décisionnelle : ingestion en flux, stockage en lakehouse, contrôle qualité, cube analytique, apprentissage automatique, orchestration, tableaux de bord et gouvernance des données.</p>
+  <h3>Organisation du rapport</h3>
+  <ul>
+    <li>Les sections 2 à 4 présentent le contexte, la problématique, les objectifs et les exigences du cahier des charges.</li>
+    <li>Les sections 5 et 6 décrivent la méthodologie suivie et l'architecture retenue.</li>
+    <li>La section 7 détaille la mise en œuvre, couche par couche.</li>
+    <li>Les sections 8 et 9 montrent les tableaux de bord et les résultats mesurés.</li>
+    <li>Les sections 10 à 12 reviennent sur les difficultés, les limites, les perspectives et concluent.</li>
+  </ul>
+  <div class="box"><div class="ttl">Règle suivie dans ce rapport</div>
+  <p>Tous les chiffres cités ont été <strong>relevés sur la plateforme</strong> (base de service, interfaces, journaux) entre le 18 et le 20 décembre 2026. Toutes les captures d'écran viennent des vraies interfaces du projet. Quand un résultat est modeste, nous le disons.</p></div>
+
+<!-- ======================================================= 2 CONTEXTE -->
+  <h1 id="s2" style="margin-top:9mm"><span class="n">2.</span>Contexte du projet</h1>
+  <h2 id="s2-1"><span class="n">2.1</span>Citi Bike, le vélo en libre-service de New York</h2>
+  <p>Citi Bike est le réseau de vélos en libre-service de New York. Un usager prend un vélo à une station et le rend dans n'importe quelle autre station du réseau. BikeFlow suit <strong>2&nbsp;521 stations réelles</strong> (relevé du 20/12/2026).</p>
+  <p>Chaque station a une <strong>capacité</strong> fixe (nombre de bornes). À tout instant, une partie des bornes porte un vélo, les autres sont libres. Deux situations bloquent l'usager : la station <strong>vide</strong> (aucun vélo à prendre) et la station <strong>pleine</strong> (aucune borne pour rendre son vélo).</p>
+  <h2 id="s2-2"><span class="n">2.2</span>Des données ouvertes</h2>
+  <p>Le projet n'utilise que des données publiques, sans clé ni compte.</p>
+  <table>
+    <caption data-tab>Sources de données utilisées par BikeFlow</caption>
+    <thead><tr><th>Source</th><th>Contenu</th><th>Mode de collecte</th><th>Rythme</th></tr></thead>
+    <tbody>
+      <tr><td>GBFS <code>station_status</code></td><td>vélos et bornes libres de chaque station</td><td>Kafka Connect (HTTP Source)</td><td>toutes les 5 min</td></tr>
+      <tr><td>GBFS <code>station_information</code></td><td>nom, position, capacité des stations</td><td>Kafka Connect (HTTP Source)</td><td>toutes les 6 h</td></tr>
+      <tr><td>Open-Meteo (temps réel)</td><td>température, pluie, vent</td><td>collecteur Python vers Kafka</td><td>toutes les 15 min</td></tr>
+      <tr><td>Trajets Citi Bike</td><td>un trajet par ligne (départ, arrivée, heures)</td><td>fichiers CSV mensuels, chargés en batch</td><td>mensuel</td></tr>
+      <tr><td>Open-Meteo (archive)</td><td>météo horaire passée</td><td>fichier CSV, chargé en batch</td><td>à la demande</td></tr>
+    </tbody>
+  </table>
+  <p><strong>GBFS</strong> (<em>General Bikeshare Feed Specification</em>) est le format standard dans lequel les réseaux de vélos publient l'état de leurs stations. Les rythmes du tableau sont ceux configurés dans le projet (<code>connect/gbfs-status.json</code>, <code>docker-compose.yml</code>).</p>
+  <h2 id="s2-3"><span class="n">2.3</span>Cadre académique</h2>
+  <p>Le projet répond au cahier des charges du module <em>Processus décisionnel Big Data</em>. Il a été réalisé en binôme par <strong>Safaa Hassani</strong> et <strong>Ayoub Lafdaigui</strong>, sous l'encadrement de <strong>Mme Soukaina Gouraguine</strong>. Le cahier des charges impose une chaîne complète, déployée avec Docker Compose, et cinq livrables : le dépôt de code avec son README, ce rapport, une présentation, une démonstration et une fiche de contribution.</p>
+</section>
+
+<!-- ======================================================= 3 PROBLÉMATIQUE & OBJECTIFS -->
+<section class="flow">
+  <h1 id="s3"><span class="n">3.</span>Problématique et objectifs</h1>
+  <h2 id="s3-1"><span class="n">3.1</span>Un problème mesurable</h2>
+  <p>Le déséquilibre du réseau n'est pas une impression : nos propres données le montrent.</p>
+  <div class="kpis">
+    <div class="kpi"><b>17 %</b><span>des stations réelles vides ou pleines le 19/12 vers 21 h, heure de New York</span></div>
+    <div class="kpi"><b>253</b><span>stations vides (aucun vélo) à cet instant</span></div>
+    <div class="kpi"><b>181</b><span>stations pleines (aucune borne libre) à cet instant</span></div>
+    <div class="kpi"><b>12,8 %</b><span>taux moyen de rupture par quartier et par heure, sur l'historique</span></div>
+  </div>
+  <p>Le <strong>taux de rupture</strong> est la part du temps où une station est vide. Calculé par quartier et par heure sur tout l'historique analysé (2&nbsp;074 combinaisons quartier × heure), il vaut en moyenne 12,8 %. Le <strong>taux de saturation</strong> (station pleine) vaut 11,1 %.</p>
+  <div class="box warn"><div class="ttl">Question de recherche</div>
+  <p>Peut-on prévoir, <strong>30 à 60 minutes à l'avance</strong>, qu'une station va se vider ou se remplir, afin d'agir avant que l'usager ne soit bloqué ?</p></div>
+  <h2 id="s3-2"><span class="n">3.2</span>Objectifs</h2>
+  <ul>
+    <li><strong>Collecter en continu :</strong> lire l'état de toutes les stations toutes les 5 minutes, sans perte, avec un outil d'ingestion standard (Kafka Connect).</li>
+    <li><strong>Fiabiliser les données :</strong> stocker en trois couches, contrôler chaque ligne avant de l'utiliser, isoler les lignes douteuses, pouvoir tout rejouer sans doublon.</li>
+    <li><strong>Analyser et prévoir :</strong> construire un cube (station × heure × météo × quartier) et un modèle qui estime le nombre de vélos à +30 et +60 min.</li>
+    <li><strong>Restituer et protéger :</strong> un tableau de bord métier (Superset), un tableau de bord de surveillance (Grafana), un catalogue des données, des accès séparés et des mesures RGPD.</li>
+  </ul>
+  <h2 id="s3-3"><span class="n">3.3</span>Périmètre</h2>
+  <ul>
+    <li><strong>Inclus :</strong> la chaîne de données de bout en bout, le modèle de prévision, les deux tableaux de bord, la gouvernance et le déploiement Docker.</li>
+    <li><strong>Exclus :</strong> une application pour les usagers, l'optimisation des tournées de camionnettes et le déploiement sur un cluster. Le projet tourne sur une seule machine (8,7 Go de mémoire pour Docker).</li>
+  </ul>
+
+<!-- ======================================================= 4 EXIGENCES -->
+  <h1 id="s4" style="margin-top:9mm"><span class="n">4.</span>Exigences fonctionnelles et techniques</h1>
+  <p>Les exigences <strong>fonctionnelles</strong> disent ce que l'utilisateur doit pouvoir faire, les exigences <strong>techniques</strong> viennent du cahier des charges ; la colonne « État » indique ce qui a été <strong>exécuté et vérifié</strong>.</p>
+  <table>
+    <caption data-tab>Exigences fonctionnelles et réponses de BikeFlow</caption>
+    <thead><tr><th style="width:35%">L'utilisateur doit pouvoir…</th><th>Réponse de BikeFlow</th><th style="width:22%">État</th></tr></thead>
+    <tbody>
+      <tr><td>voir l'état des stations en temps réel</td><td>couche speed, Grafana, Superset</td><td class="ok">Vérifié</td></tr>
+      <tr><td>anticiper les ruptures à +30 et +60 min</td><td>modèles MLlib, stations à risque</td><td class="part">Vérifié ; à améliorer</td></tr>
+      <tr><td>analyser l'historique (météo, quartier)</td><td>cube Spark SQL, carte de chaleur</td><td class="ok">Vérifié</td></tr>
+      <tr><td>juger la fiabilité des prévisions</td><td>persistance, évaluation a posteriori, MLflow</td><td class="ok">Vérifié</td></tr>
+      <tr><td>surveiller la chaîne de données</td><td>Grafana : débit, latence, rejets</td><td class="ok">Vérifié</td></tr>
+      <tr><td>respecter les droits des abonnés</td><td>pseudonymisation, groupes ≥ 5, effacement</td><td class="ok">Vérifié (abonnés fictifs)</td></tr>
+    </tbody>
+  </table>
+  <table class="long">
+    <caption data-tab>Exigences techniques et réponses de BikeFlow</caption>
+    <thead><tr><th style="width:25%">Exigence</th><th>Réalisation dans BikeFlow</th><th style="width:19%">État</th></tr></thead>
+    <tbody>
+      <tr><td>Ingestion en flux (Kafka Connect, Debezium ou NiFi)</td><td>Kafka Connect (2 connecteurs HTTP Source) ; météo par un collecteur</td><td class="ok">Vérifié</td></tr>
+      <tr><td>Lakehouse Delta Lake + Great Expectations</td><td>Bronze, Silver, Gold ; 19 règles de qualité ; rejets en quarantaine</td><td class="ok">Vérifié</td></tr>
+      <tr><td>Cube analytique Spark SQL</td><td>Cube station × heure × météo × quartier, 514&nbsp;981 lignes</td><td class="ok">Vérifié</td></tr>
+      <tr><td>Spark MLlib avec feature engineering</td><td>Un modèle GBT par horizon, 19 variables, comparaison à la persistance</td><td class="part">Vérifié ; résultats modestes</td></tr>
+      <tr><td>Airflow + MLflow</td><td>DAG de 12 tâches ; suivi des essais et registre des modèles</td><td class="ok">Vérifié (19/12)</td></tr>
+      <tr><td>Superset + Grafana temps réel</td><td>6 graphiques métier ; 9 panneaux de surveillance rafraîchis toutes les 10 s</td><td class="ok">Vérifié (20/12)</td></tr>
+      <tr><td>Gouvernance : catalogue, sécurité, RGPD</td><td>Catalogue de 15 tables, comptes séparés, pseudonymisation, effacement, conservation limitée</td><td class="ok">Vérifié (19/12)</td></tr>
+      <tr><td>Architecture Lambda ou Kappa</td><td>Lambda : un chemin temps réel et un chemin batch, réconciliés en Gold</td><td class="ok">Justifiée (section 6)</td></tr>
+      <tr><td>Déploiement Docker Compose</td><td>16 services regroupés en profils</td><td class="ok">Vérifié</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ======================================================= 5 MÉTHODOLOGIE -->
+<section class="flow">
+  <h1 id="s5"><span class="n">5.</span>Méthodologie</h1>
+  <h2 id="s5-1"><span class="n">5.1</span>Une démarche par couches</h2>
+  <p>Nous avons construit la plateforme <strong>couche par couche</strong>, en validant chacune avant de passer à la suivante. Chaque étape ajoute une brique qui fonctionne de bout en bout, plutôt que de tout écrire puis tout tester à la fin.</p>
+  <figure>
+<svg viewBox="0 0 860 168" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, sans-serif"><defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#94A3B8"/></marker></defs><g text-anchor="middle"><rect x="0" y="6" width="114" height="156" rx="10" fill="#E7F5EF"/><circle cx="57.0" cy="36" r="16" fill="#0E9F6E"/><text x="57.0" y="41.5" fill="#fff" font-weight="700" font-size="15">1</text><text x="57.0" y="92" font-weight="700" font-size="14.5" fill="#0B1F24">Socle</text><text x="57.0" y="114" font-size="12.5" fill="#55656D">Docker, Kafka,</text><text x="57.0" y="130" font-size="12.5" fill="#55656D">PostgreSQL</text><line x1="115" y1="84.0" x2="123" y2="84.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#m1)"/><rect x="124" y="6" width="114" height="156" rx="10" fill="#E7F5EF"/><circle cx="181.0" cy="36" r="16" fill="#0E9F6E"/><text x="181.0" y="41.5" fill="#fff" font-weight="700" font-size="15">2</text><text x="181.0" y="92" font-weight="700" font-size="14.5" fill="#0B1F24">Flux simulé</text><text x="181.0" y="114" font-size="12.5" fill="#55656D">simulateur,</text><text x="181.0" y="130" font-size="12.5" fill="#55656D">couche speed</text><line x1="239" y1="84.0" x2="247" y2="84.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#m1)"/><rect x="248" y="6" width="114" height="156" rx="10" fill="#E7F5EF"/><circle cx="305.0" cy="36" r="16" fill="#0E9F6E"/><text x="305.0" y="41.5" fill="#fff" font-weight="700" font-size="15">3</text><text x="305.0" y="92" font-weight="700" font-size="14.5" fill="#0B1F24">Flux réel</text><text x="305.0" y="114" font-size="12.5" fill="#55656D">Kafka Connect,</text><text x="305.0" y="130" font-size="12.5" fill="#55656D">API GBFS</text><line x1="363" y1="84.0" x2="371" y2="84.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#m1)"/><rect x="372" y="6" width="114" height="156" rx="10" fill="#E7F5EF"/><circle cx="429.0" cy="36" r="16" fill="#0E9F6E"/><text x="429.0" y="41.5" fill="#fff" font-weight="700" font-size="15">4</text><text x="429.0" y="92" font-weight="700" font-size="14.5" fill="#0B1F24">Batch et cube</text><text x="429.0" y="114" font-size="12.5" fill="#55656D">trajets, météo,</text><text x="429.0" y="130" font-size="12.5" fill="#55656D">réconciliation</text><line x1="487" y1="84.0" x2="495" y2="84.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#m1)"/><rect x="496" y="6" width="114" height="156" rx="10" fill="#E7F5EF"/><circle cx="553.0" cy="36" r="16" fill="#0E9F6E"/><text x="553.0" y="41.5" fill="#fff" font-weight="700" font-size="15">5</text><text x="553.0" y="92" font-weight="700" font-size="14.5" fill="#0B1F24">ML et MLOps</text><text x="553.0" y="114" font-size="12.5" fill="#55656D">MLlib, MLflow,</text><text x="553.0" y="130" font-size="12.5" fill="#55656D">Airflow</text><line x1="611" y1="84.0" x2="619" y2="84.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#m1)"/><rect x="620" y="6" width="114" height="156" rx="10" fill="#E7F5EF"/><circle cx="677.0" cy="36" r="16" fill="#0E9F6E"/><text x="677.0" y="41.5" fill="#fff" font-weight="700" font-size="15">6</text><text x="677.0" y="92" font-weight="700" font-size="14.5" fill="#0B1F24">Restitution</text><text x="677.0" y="114" font-size="12.5" fill="#55656D">Superset,</text><text x="677.0" y="130" font-size="12.5" fill="#55656D">Grafana, RGPD</text><line x1="735" y1="84.0" x2="743" y2="84.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#m1)"/><rect x="744" y="6" width="114" height="156" rx="10" fill="#12343B"/><circle cx="801.0" cy="36" r="16" fill="#F97316"/><text x="801.0" y="41.5" fill="#fff" font-weight="700" font-size="15">7</text><text x="801.0" y="92" font-weight="700" font-size="14.5" fill="#fff">Vérification</text><text x="801.0" y="114" font-size="12.5" fill="#C9D6DA">tests et audit</text><text x="801.0" y="130" font-size="12.5" fill="#C9D6DA">du cahier</text><text x="801.0" y="146" font-size="12.5" fill="#C9D6DA">des charges</text></g></svg>
+    <figcaption data-fig>Les sept étapes de la démarche, de l'infrastructure à la vérification</figcaption>
+  </figure>
+  <h2 id="s5-2"><span class="n">5.2</span>Un simulateur pour avancer sans attendre</h2>
+  <p>Un modèle de prévision a besoin de plusieurs jours d'historique, que seule une collecte patiente fournit. Pour tester la chaîne dès le premier jour, nous avons écrit un <strong>simulateur</strong> de 200 stations fictives autour de Manhattan, au même format que le flux GBFS réel ; marquées <code>sim-…</code> et <code>source = "simulator"</code>, elles ne se confondent jamais avec les 2&nbsp;521 stations réelles.</p>
+  <h2 id="s5-3"><span class="n">5.3</span>Principes de conception</h2>
+  <ul>
+    <li><strong>Rejouable sans doublon :</strong> Bronze garde tout ; Silver est mis à jour par des <code>MERGE</code> Delta, donc relancer un traitement ne duplique rien.</li>
+    <li><strong>La qualité à l'entrée :</strong> aucune ligne n'entre en Silver sans passer les règles Great Expectations ; les rejets sont conservés avec la règle violée.</li>
+    <li><strong>Une seule logique métier :</strong> les chemins batch et speed appellent la même bibliothèque de transformations (<code>src/bikeflow/transforms.py</code>), testée unitairement.</li>
+    <li><strong>Moindre privilège :</strong> un compte PostgreSQL pour écrire, un autre en lecture seule pour les tableaux de bord ; secrets dans un fichier <code>.env</code> non versionné.</li>
+    <li><strong>Tout en conteneurs :</strong> chaque service a son image et sa configuration ; un seul fichier Compose décrit la plateforme.</li>
+  </ul>
+  <h2 id="s5-4"><span class="n">5.4</span>Vérifier plutôt que supposer</h2>
+  <p>Nous avons suivi l'avancement dans un document d'audit (<code>docs/CDC_AUDIT.md</code>) où une exigence n'est marquée « vérifiée » que si elle a réellement été <strong>exécutée</strong> sur la machine. S'y ajoutent <strong>24 tests automatiques</strong> (simulateur, règles qualité, agrégats, modèle, pseudonymisation, catalogue), tous réussis le 19/12/2026. Cette discipline nous a fait découvrir une quinzaine d'anomalies, présentées en section 10.</p>
+</section>
+
+<!-- ======================================================= 6 ARCHITECTURE -->
+<section class="chapter">
+  <h1 id="s6"><span class="n">6.</span>Architecture de la solution</h1>
+  <h2 id="s6-1"><span class="n">6.1</span>Pourquoi une architecture Lambda ?</h2>
+  <p>Le cahier des charges laissait le choix entre Lambda et Kappa. Nous avons retenu <strong>Lambda</strong>, car nos deux besoins ont des sources et des rythmes très différents :</p>
+  <ul>
+    <li><strong>Un besoin temps réel :</strong> l'état des stations change chaque minute. Une prévision à 30 minutes n'a de valeur que si elle part d'un état vieux de quelques minutes seulement. Il faut un <strong>chemin speed</strong>.</li>
+    <li><strong>Un gros historique :</strong> les trajets sont publiés par fichiers mensuels, avec plusieurs semaines de retard. Un traitement <strong>batch</strong> est naturel pour eux.</li>
+    <li>Tout faire passer par un seul flux (Kappa) obligerait à rejouer artificiellement des fichiers mensuels dans Kafka.</li>
+  </ul>
+  <p>Les deux chemins se rejoignent dans la couche Gold : une jointure sur la station et l'heure produit un <strong>cube réconcilié</strong>, où chaque ligne indique son origine (<code>batch</code>, <code>speed</code> ou <code>both</code>). Quand les deux chemins couvrent la même heure, le batch fait foi.</p>
+  <figure>
+<svg viewBox="0 0 860 520" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, sans-serif"><defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#64748B"/></marker><marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0E9F6E"/></marker><marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#F97316"/></marker></defs><rect x="0" y="0" width="380" height="228" rx="12" fill="#E7F5EF"/><text x="12" y="22" font-size="11.5" font-weight="700" fill="#0E9F6E" letter-spacing="1.2">CHEMIN TEMPS RÉEL (speed)</text><rect x="0" y="244" width="380" height="228" rx="12" fill="#FEF1E7"/><text x="12" y="266" font-size="11.5" font-weight="700" fill="#C2410C" letter-spacing="1.2">CHEMIN HISTORIQUE (batch)</text><rect x="396" y="0" width="246" height="472" rx="12" fill="#EEF3F1"/><text x="408" y="22" font-size="11.5" font-weight="700" fill="#12343B" letter-spacing="1.2">LAKEHOUSE DELTA LAKE</text><g text-anchor="middle"><rect x="10" y="38" width="120" height="76" rx="9" fill="#fff" stroke="#DCE5E2"/><text x="70.0" y="73.0" font-weight="700" font-size="14.5" fill="#0B1F24">API GBFS</text><text x="70.0" y="93.0" font-size="12.5" fill="#55656D">stations · 5 min</text><rect x="10" y="134" width="120" height="76" rx="9" fill="#fff" stroke="#DCE5E2"/><text x="70.0" y="169.0" font-weight="700" font-size="14.5" fill="#0B1F24">API Open-Meteo</text><text x="70.0" y="189.0" font-size="12.5" fill="#55656D">météo · 15 min</text><rect x="146" y="38" width="112" height="76" rx="9" fill="#fff" stroke="#DCE5E2"/><text x="202.0" y="73.0" font-weight="700" font-size="14.5" fill="#0B1F24">Kafka Connect</text><text x="202.0" y="93.0" font-size="12.5" fill="#55656D">HTTP Source</text><rect x="146" y="134" width="112" height="76" rx="9" fill="#fff" stroke="#DCE5E2"/><text x="202.0" y="169.0" font-weight="700" font-size="14.5" fill="#0B1F24">Collecteur</text><text x="202.0" y="189.0" font-size="12.5" fill="#55656D">Python (météo)</text><rect x="274" y="66" width="96" height="116" rx="9" fill="#12343B"/><text x="322.0" y="121.0" font-weight="700" font-size="16" fill="#fff">Kafka</text><text x="322.0" y="141.0" font-size="12.5" fill="#C9D6DA">3 topics</text><rect x="10" y="284" width="120" height="76" rx="9" fill="#fff" stroke="#DCE5E2"/><text x="70.0" y="319.0" font-weight="700" font-size="14.5" fill="#0B1F24">CSV des trajets</text><text x="70.0" y="339.0" font-size="12.5" fill="#55656D">fichiers mensuels</text><rect x="10" y="380" width="120" height="76" rx="9" fill="#fff" stroke="#DCE5E2"/><text x="70.0" y="415.0" font-weight="700" font-size="14.5" fill="#0B1F24">Météo archivée</text><text x="70.0" y="435.0" font-size="12.5" fill="#55656D">Open-Meteo</text><rect x="146" y="322" width="112" height="96" rx="9" fill="#fff" stroke="#DCE5E2"/><text x="202.0" y="359.0" font-weight="700" font-size="14.5" fill="#0B1F24">Spark batch</text><text x="202.0" y="379.0" font-size="12.5" fill="#55656D">lancé par</text><text x="202.0" y="394.0" font-size="12.5" fill="#55656D">Airflow</text><rect x="406" y="38" width="70" height="422" rx="9" fill="#F6E3D0" stroke="#D9A066"/><text x="441" y="66" font-weight="700" font-size="15" fill="#0B1F24">Bronze</text><text x="441" y="92" font-size="12.5" fill="#3B4A50">brut,</text><text x="441" y="108" font-size="12.5" fill="#3B4A50">sans perte,</text><text x="441" y="124" font-size="12.5" fill="#3B4A50">rejouable</text><rect x="484" y="38" width="70" height="422" rx="9" fill="#E6ECF2" stroke="#94A3B8"/><text x="519" y="66" font-weight="700" font-size="15" fill="#0B1F24">Silver</text><text x="519" y="92" font-size="12.5" fill="#3B4A50">typé,</text><text x="519" y="108" font-size="12.5" fill="#3B4A50">sans</text><text x="519" y="124" font-size="12.5" fill="#3B4A50">doublon,</text><text x="519" y="140" font-size="12.5" fill="#3B4A50">contrôlé</text><text x="519" y="156" font-size="12.5" fill="#3B4A50">(19 règles</text><text x="519" y="172" font-size="12.5" fill="#3B4A50">GX)</text><rect x="562" y="38" width="70" height="422" rx="9" fill="#FBF0C6" stroke="#E5B92E"/><text x="597" y="66" font-weight="700" font-size="15" fill="#0B1F24">Gold</text><text x="597" y="92" font-size="12.5" fill="#3B4A50">cube,</text><text x="597" y="108" font-size="12.5" fill="#3B4A50">agrégats,</text><text x="597" y="124" font-size="12.5" fill="#3B4A50">prévisions</text><rect x="489" y="392" width="60" height="52" rx="7" fill="#fff" stroke="#F97316" stroke-dasharray="4 3"/><text x="519" y="414" font-size="11.5" fill="#C2410C">quaran-</text><text x="519" y="429" font-size="11.5" fill="#C2410C">taine</text><rect x="654" y="150" width="100" height="92" rx="9" fill="#fff" stroke="#DCE5E2"/><text x="704.0" y="185.0" font-weight="700" font-size="14.5" fill="#0B1F24">PostgreSQL</text><text x="704.0" y="205.0" font-size="12.5" fill="#55656D">base de</text><text x="704.0" y="220.0" font-size="12.5" fill="#55656D">service</text><rect x="766" y="98" width="94" height="82" rx="9" fill="#E7F5EF" stroke="#9ED9C3"/><text x="813.0" y="128.0" font-weight="700" font-size="14.5" fill="#0B1F24">Superset</text><text x="813.0" y="148.0" font-size="12.5" fill="#55656D">pilotage</text><text x="813.0" y="163.0" font-size="12.5" fill="#55656D">métier</text><rect x="766" y="214" width="94" height="82" rx="9" fill="#E7F5EF" stroke="#9ED9C3"/><text x="813.0" y="252.0" font-weight="700" font-size="14.5" fill="#0B1F24">Grafana</text><text x="813.0" y="272.0" font-size="12.5" fill="#55656D">temps réel</text><rect x="654" y="330" width="206" height="78" rx="9" fill="#fff" stroke="#DCE5E2"/><text x="757.0" y="366.0" font-weight="700" font-size="14.5" fill="#0B1F24">Spark MLlib + MLflow</text><text x="757.0" y="386.0" font-size="12.5" fill="#55656D">prévisions +30 / +60 min</text></g><g fill="none"><line x1="130" y1="76" x2="144" y2="76" stroke="#64748B" stroke-width="2" marker-end="url(#ag)"/><line x1="130" y1="172" x2="144" y2="172" stroke="#64748B" stroke-width="2" marker-end="url(#ag)"/><line x1="258" y1="76" x2="272" y2="102" stroke="#64748B" stroke-width="2" marker-end="url(#ag)"/><line x1="258" y1="172" x2="272" y2="148" stroke="#64748B" stroke-width="2" marker-end="url(#ag)"/><line x1="130" y1="322" x2="144" y2="352" stroke="#64748B" stroke-width="2" marker-end="url(#ag)"/><line x1="130" y1="418" x2="144" y2="390" stroke="#64748B" stroke-width="2" marker-end="url(#ag)"/><line x1="370" y1="124" x2="404" y2="124" stroke="#0E9F6E" stroke-width="3" marker-end="url(#agr)"/><line x1="258" y1="370" x2="404" y2="370" stroke="#F97316" stroke-width="3" marker-end="url(#aor)"/><path d="M477,244 L482,250 L477,256" fill="none" stroke="#64748B" stroke-width="2"/><path d="M555,244 L560,250 L555,256" fill="none" stroke="#64748B" stroke-width="2"/><line x1="632" y1="196" x2="652" y2="196" stroke="#64748B" stroke-width="2" marker-end="url(#ag)"/><line x1="754" y1="180" x2="764" y2="146" stroke="#64748B" stroke-width="2" marker-end="url(#ag)"/><line x1="754" y1="214" x2="764" y2="250" stroke="#64748B" stroke-width="2" marker-end="url(#ag)"/><line x1="632" y1="369" x2="652" y2="369" stroke="#64748B" stroke-width="2" marker-end="url(#ag)"/><line x1="704" y1="330" x2="704" y2="244" stroke="#64748B" stroke-width="2" marker-end="url(#ag)"/></g><rect x="0" y="484" width="860" height="36" rx="9" fill="#12343B"/><text x="430" y="507" font-size="13.5" fill="#fff" text-anchor="middle" font-weight="700">Airflow orchestre le batch, l'entraînement, les prévisions et la publication (DAG quotidien de 12 tâches)</text></svg>
+    <figcaption data-fig>Architecture Lambda de BikeFlow : chemin temps réel, chemin batch, lakehouse en médaillon et restitution</figcaption>
+  </figure>
+  <h2 id="s6-2"><span class="n">6.2</span>Le lakehouse en médaillon</h2>
+  <p>Les données sont stockées au format <strong>Delta Lake</strong>, qui ajoute aux fichiers Parquet des transactions, l'historique des versions et l'opération <code>MERGE</code>. Elles traversent trois couches de qualité croissante. Le catalogue du projet en recense 15 tables.</p>
+  <table>
+    <caption data-tab>Les trois couches du lakehouse et leurs tables</caption>
+    <thead><tr><th style="width:12%">Couche</th><th style="width:30%">Rôle et garanties</th><th>Tables (catalogue)</th><th class="num" style="width:13%">Conservation</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Bronze</strong></td><td>Données telles que reçues, sans perte, avec leur origine (topic, offset, heure d'ingestion). On peut tout rejouer.</td><td><code>kafka_raw</code>, <code>trips_raw</code>, <code>weather_raw</code>, <code>subscribers_raw</code></td><td class="num">30 jours</td></tr>
+      <tr><td><strong>Silver</strong></td><td>Types corrects, doublons supprimés, lignes validées par Great Expectations ; rejets en quarantaine.</td><td><code>station_status</code>, <code>station_information</code>, <code>weather_hourly</code>, <code>trips</code>, <code>subscribers</code> (pseudonymisés)</td><td class="num">365 jours</td></tr>
+      <tr><td><strong>Gold</strong></td><td>Tables prêtes à l'emploi pour l'analyse, le ML et les tableaux de bord.</td><td><code>dim_station</code>, <code>speed_station_hour</code>, <code>batch_flows_by_shortname</code>, <code>station_hour_cube</code>, <code>predictions</code>, <code>subscriber_usage_by_neighborhood</code></td><td class="num">—</td></tr>
+    </tbody>
+  </table>
+  <h2 id="s6-3"><span class="n">6.3</span>Technologies retenues</h2>
+  <table class="long">
+    <caption data-tab>Technologies, versions et rôle dans le projet</caption>
+    <thead><tr><th style="width:26%">Technologie</th><th class="num" style="width:11%">Version</th><th>Rôle</th></tr></thead>
+    <tbody>
+      <tr><td>Apache Kafka (mode KRaft)</td><td class="num">3.8</td><td>Transport des messages (stations, météo)</td></tr>
+      <tr><td>Kafka Connect + HTTP Source</td><td class="num">—</td><td>Lecture de l'API GBFS sans code applicatif</td></tr>
+      <tr><td>Apache Spark (Structured Streaming, SQL, MLlib)</td><td class="num">3.5.3</td><td>Traitements en flux et en batch, cube, apprentissage</td></tr>
+      <tr><td>Delta Lake</td><td class="num">3.2</td><td>Stockage transactionnel du lakehouse</td></tr>
+      <tr><td>Great Expectations</td><td class="num">0.18</td><td>Contrôles qualité à l'entrée de Silver</td></tr>
+      <tr><td>Apache Airflow</td><td class="num">2.10</td><td>Orchestration de la chaîne batch et ML</td></tr>
+      <tr><td>MLflow</td><td class="num">2.17</td><td>Suivi des essais et registre des modèles</td></tr>
+      <tr><td>PostgreSQL</td><td class="num">16</td><td>Base de service lue par les tableaux de bord</td></tr>
+      <tr><td>Apache Superset</td><td class="num">4.0.2</td><td>Tableau de bord métier</td></tr>
+      <tr><td>Grafana</td><td class="num">11.2</td><td>Surveillance en temps réel</td></tr>
+      <tr><td>Kafka UI</td><td class="num">0.7.2</td><td>Inspection des topics</td></tr>
+      <tr><td>Docker Compose (sur WSL 2)</td><td class="num">—</td><td>Déploiement des 16 services</td></tr>
+    </tbody>
+  </table>
+  <h2 id="s6-4"><span class="n">6.4</span>Déploiement avec Docker Compose</h2>
+  <p>Les 16 services sont rangés en <strong>profils</strong> : on ne démarre que ce dont on a besoin. C'est indispensable sur notre machine, où tout lancer en même temps qu'un entraînement sature la mémoire (section 10).</p>
+  <p>Profils principaux : <code>connect</code> et <code>weather</code> (ingestion), <code>core</code> (couche speed), <code>jobs</code> (traitements Spark), <code>orchestration</code> (Airflow, MLflow), <code>viz</code> (Superset, Grafana), <code>tools</code> (Kafka UI) et <code>sim</code> / <code>sim-live</code> (simulateur). Kafka et PostgreSQL démarrent toujours. Le détail figure dans le README.</p>
+</section>
+
+<!-- ======================================================= 7 MISE EN ŒUVRE -->
+<section class="flow">
+  <h1 id="s7"><span class="n">7.</span>Mise en œuvre</h1>
+  <h2 id="s7-1"><span class="n">7.1</span>Ingestion en flux avec Kafka Connect</h2>
+  <p>Deux connecteurs <strong>HTTP Source</strong> interrogent l'API GBFS et publient les réponses dans Kafka, sans une ligne de code applicatif : <code>station_status</code> toutes les 5 minutes (300&nbsp;000 ms) et <code>station_information</code> toutes les 6 heures. La météo, que Connect ne couvre pas, est envoyée par un petit collecteur Python toutes les 15 minutes.</p>
+  <figure>
+    <img src="../img/kafkaui_topics.png" alt="Liste des topics dans Kafka UI">
+    <figcaption data-fig>Les topics Kafka vus dans Kafka UI : plus de 4,35 millions de messages dans <code>gbfs.station_status</code> au moment de la capture (20/12/2026)</figcaption>
+  </figure>
+
+  <h2 id="s7-2"><span class="n">7.2</span>La couche speed</h2>
+  <p>Le conteneur <code>speed</code> exécute en continu plusieurs flux <strong>Spark Structured Streaming</strong>. La figure suivante suit un relevé de station, de l'API jusqu'à l'écran.</p>
+  <figure>
+<svg viewBox="0 0 860 150" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, sans-serif"><defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#94A3B8"/></marker></defs><g text-anchor="middle"><rect x="0" y="6" width="114" height="104" rx="10" fill="#fff" stroke="#DCE5E2"/><text x="57.0" y="42" font-weight="700" font-size="14.5" fill="#0B1F24">API GBFS</text><text x="57.0" y="64" font-size="12.5" fill="#55656D">état d'une</text><text x="57.0" y="80" font-size="12.5" fill="#55656D">station</text><line x1="115" y1="58.0" x2="123" y2="58.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#m2)"/><rect x="124" y="6" width="114" height="104" rx="10" fill="#fff" stroke="#DCE5E2"/><text x="181.0" y="42" font-weight="700" font-size="14.5" fill="#0B1F24">Kafka Connect</text><text x="181.0" y="64" font-size="12.5" fill="#55656D">toutes les</text><text x="181.0" y="80" font-size="12.5" fill="#55656D">5 minutes</text><line x1="239" y1="58.0" x2="247" y2="58.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#m2)"/><rect x="248" y="6" width="114" height="104" rx="10" fill="#12343B"/><text x="305.0" y="42" font-weight="700" font-size="14.5" fill="#fff">Kafka</text><text x="305.0" y="64" font-size="12.5" fill="#C9D6DA">topic gbfs.</text><text x="305.0" y="80" font-size="12.5" fill="#C9D6DA">station_status</text><line x1="363" y1="58.0" x2="371" y2="58.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#m2)"/><rect x="372" y="6" width="114" height="104" rx="10" fill="#F6E3D0"/><text x="429.0" y="42" font-weight="700" font-size="14.5" fill="#0B1F24">Bronze</text><text x="429.0" y="64" font-size="12.5" fill="#55656D">micro-lot</text><text x="429.0" y="80" font-size="12.5" fill="#55656D">de 10 s</text><line x1="487" y1="58.0" x2="495" y2="58.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#m2)"/><rect x="496" y="6" width="114" height="104" rx="10" fill="#E6ECF2"/><text x="553.0" y="42" font-weight="700" font-size="14.5" fill="#0B1F24">Silver</text><text x="553.0" y="64" font-size="12.5" fill="#55656D">micro-lot 15 s,</text><text x="553.0" y="80" font-size="12.5" fill="#55656D">règles GX</text><line x1="611" y1="58.0" x2="619" y2="58.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#m2)"/><rect x="620" y="6" width="114" height="104" rx="10" fill="#FBF0C6"/><text x="677.0" y="42" font-weight="700" font-size="14.5" fill="#0B1F24">Gold + PG</text><text x="677.0" y="64" font-size="12.5" fill="#55656D">état en direct</text><text x="677.0" y="80" font-size="12.5" fill="#55656D">publié</text><line x1="735" y1="58.0" x2="743" y2="58.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#m2)"/><rect x="744" y="6" width="114" height="104" rx="10" fill="#E7F5EF"/><text x="801.0" y="42" font-weight="700" font-size="14.5" fill="#0B1F24">Grafana</text><text x="801.0" y="64" font-size="12.5" fill="#55656D">rafraîchi</text><text x="801.0" y="80" font-size="12.5" fill="#55656D">toutes les 10 s</text></g><text x="553" y="134" font-size="12.5" fill="#C2410C" text-anchor="middle">lignes rejetées → quarantaine</text></svg>
+    <figcaption data-fig>Parcours d'un relevé de station dans le chemin temps réel</figcaption>
+  </figure>
+  <ul>
+    <li><strong>Kafka → Bronze</strong> (toutes les 10 s) : les messages sont ajoutés tels quels, partitionnés par topic et par date.</li>
+    <li><strong>Bronze → Silver</strong> (toutes les 15 s, un flux par type de message) : lecture du message, typage, suppression des doublons par <code>MERGE</code>, contrôle qualité.</li>
+    <li><strong>Silver → Gold → PostgreSQL</strong> : l'état courant de chaque station et les agrégats horaires sont publiés dans la base de service. L'état en direct est remplacé <strong>en une seule transaction</strong>, pour que les tableaux de bord ne le voient jamais vide.</li>
+  </ul>
+  <p>Une <strong>surveillance intégrée</strong> arrête la couche speed si un flux s'interrompt ou ne progresse plus depuis 20 minutes ; Docker la relance alors automatiquement. Elle a servi pendant la rédaction de ce rapport : le 20/12 à 02:14 UTC, une panne du DNS interne de Docker a fait tomber le flux Kafka → Bronze ; la couche a été relancée seule et publiait de nouveau des données fraîches quelques minutes plus tard.</p>
+
+  <h2 id="s7-3"><span class="n">7.3</span>Contrôle qualité avec Great Expectations</h2>
+  <p>Chaque jeu de données a ses règles, exécutées avec Great Expectations à l'entrée de Silver. Une ligne qui viole au moins une règle part en <strong>quarantaine</strong> avec la liste des règles violées ; le résultat de chaque règle est enregistré et affiché dans Grafana.</p>
+  <table>
+    <caption data-tab>Les 19 règles de qualité, par jeu de données</caption>
+    <thead><tr><th style="width:22%">Jeu de données</th><th class="num" style="width:9%">Règles</th><th>Contrôles</th></tr></thead>
+    <tbody>
+      <tr><td>État des stations</td><td class="num">5</td><td>identifiant et horodatage renseignés ; nombre de vélos renseigné ; vélos et bornes entre 0 et 200</td></tr>
+      <tr><td>Informations stations</td><td class="num">4</td><td>identifiant renseigné ; latitude et longitude valides ; capacité entre 0 et 300</td></tr>
+      <tr><td>Météo</td><td class="num">4</td><td>horodatage renseigné ; température entre −50 et 60 °C ; pluie entre 0 et 500 mm ; vent entre 0 et 300 km/h</td></tr>
+      <tr><td>Trajets</td><td class="num">4</td><td>identifiant, début et fin renseignés ; durée entre 1 minute et 24 heures</td></tr>
+      <tr><td>Abonnés (fictifs)</td><td class="num">2</td><td>identifiant renseigné ; année de naissance entre 1900 et 2015</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="s7-4"><span class="n">7.4</span>Le chemin batch</h2>
+  <ul>
+    <li><strong>Trajets :</strong> les fichiers CSV sont chargés en Bronze (tout en texte, avec le nom du fichier source), puis typés, contrôlés et dédoublonnés en Silver. La couche Gold calcule les départs, arrivées et le solde net de chaque station pour chaque heure.</li>
+    <li><strong>Météo :</strong> l'archive horaire Open-Meteo donne <code>weather_hourly</code> ; quand le flux et l'archive couvrent la même heure, l'archive prime.</li>
+    <li><strong>Dimension station :</strong> nom, position, capacité et quartier. Faute de fichier officiel des quartiers, une <strong>grille d'environ 2 km</strong> sert de « quartier » (libellés du type <code>zone_40.76_-73.98</code>), d'où 112 zones.</li>
+  </ul>
+
+  <h2 id="s7-5"><span class="n">7.5</span>Le cube analytique</h2>
+  <p>Le cube <code>station_hour_cube</code> croise quatre axes : <strong>station × heure × météo × quartier</strong>. Pour chaque station et chaque heure, il donne le stock moyen, minimum et maximum de vélos, la part du temps passée vide ou pleine, le solde net et la météo. Il compte <strong>514&nbsp;981 lignes</strong> : 396&nbsp;457 issues du batch, 92&nbsp;355 du chemin speed et 26&nbsp;169 couvertes par les deux. Une table d'indicateurs dérivée, <code>kpi_neighborhood_hour</code>, résume les taux de rupture et de saturation par quartier et par heure pour Superset.</p>
+
+  <h2 id="s7-6"><span class="n">7.6</span>Apprentissage automatique avec Spark MLlib</h2>
+  <p>La cible est le <strong>nombre de vélos disponibles</strong> dans une station 30 et 60 minutes plus tard. Il s'agit d'une régression : nous entraînons <strong>un modèle par horizon</strong>, un <code>GBTRegressor</code> (arbres de décision boostés) de Spark MLlib.</p>
+  <figure>
+<svg viewBox="0 0 860 120" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, sans-serif"><defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#94A3B8"/></marker></defs><g text-anchor="middle"><rect x="0.0" y="6" width="134" height="104" rx="10" fill="#EEF3F1"/><text x="67.0" y="44" font-weight="700" font-size="14.5" fill="#0B1F24">Silver + Gold</text><text x="67.0" y="66" font-size="12.5" fill="#55656D">relevés, météo,</text><text x="67.0" y="82" font-size="12.5" fill="#55656D">profil historique</text><line x1="135.0" y1="58.0" x2="144.2" y2="58.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#m3)"/><rect x="145.2" y="6" width="134" height="104" rx="10" fill="#E7F5EF"/><text x="212.2" y="44" font-weight="700" font-size="14.5" fill="#0B1F24">19 variables</text><text x="212.2" y="66" font-size="12.5" fill="#55656D">stock, décalages,</text><text x="212.2" y="82" font-size="12.5" fill="#55656D">calendrier, météo</text><line x1="280.2" y1="58.0" x2="289.4" y2="58.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#m3)"/><rect x="290.4" y="6" width="134" height="104" rx="10" fill="#E7F5EF"/><text x="357.4" y="44" font-weight="700" font-size="14.5" fill="#0B1F24">Découpage</text><text x="357.4" y="66" font-size="12.5" fill="#55656D">temporel 80/20,</text><text x="357.4" y="82" font-size="12.5" fill="#55656D">trou de 60 min</text><line x1="425.4" y1="58.0" x2="434.59999999999997" y2="58.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#m3)"/><rect x="435.59999999999997" y="6" width="134" height="104" rx="10" fill="#12343B"/><text x="502.59999999999997" y="44" font-weight="700" font-size="14.5" fill="#fff">GBT</text><text x="502.59999999999997" y="66" font-size="12.5" fill="#C9D6DA">un modèle</text><text x="502.59999999999997" y="82" font-size="12.5" fill="#C9D6DA">par horizon</text><line x1="570.5999999999999" y1="58.0" x2="579.8" y2="58.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#m3)"/><rect x="580.8" y="6" width="134" height="104" rx="10" fill="#FEF1E7"/><text x="647.8" y="44" font-weight="700" font-size="14.5" fill="#0B1F24">Persistance</text><text x="647.8" y="66" font-size="12.5" fill="#55656D">comparaison à</text><text x="647.8" y="82" font-size="12.5" fill="#55656D">la référence</text><line x1="715.8" y1="58.0" x2="725.0" y2="58.0" stroke="#94A3B8" stroke-width="2" marker-end="url(#m3)"/><rect x="726.0" y="6" width="134" height="104" rx="10" fill="#E7F5EF"/><text x="793.0" y="44" font-weight="700" font-size="14.5" fill="#0B1F24">MLflow</text><text x="793.0" y="66" font-size="12.5" fill="#55656D">suivi, registre,</text><text x="793.0" y="82" font-size="12.5" fill="#55656D">prévisions</text></g></svg>
+    <figcaption data-fig>Chaîne d'apprentissage : des données à la prévision suivie dans MLflow</figcaption>
+  </figure>
+  <table>
+    <caption data-tab>Variables du modèle (feature engineering)</caption>
+    <thead><tr><th style="width:22%">Famille</th><th>Variables</th></tr></thead>
+    <tbody>
+      <tr><td>Stock actuel</td><td>vélos, bornes libres, capacité, taux de remplissage</td></tr>
+      <tr><td>Dynamique récente</td><td>variation sur 5 et 30 min ; stock il y a 5, 15, 30 et 60 min</td></tr>
+      <tr><td>Calendrier</td><td>heure, jour de la semaine, week-end</td></tr>
+      <tr><td>Météo</td><td>température, pluie, vent, indicateur de météo manquante</td></tr>
+      <tr><td>Historique et lieu</td><td>solde net habituel de la station à ce jour et cette heure (tiré des trajets) ; quartier (variable catégorielle)</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>Évaluation honnête :</strong> le découpage est <strong>temporel</strong> (80 % des données les plus anciennes pour apprendre, 20 % les plus récentes pour tester), avec un trou de 60 minutes entre les deux pour qu'aucune information du futur ne fuie dans l'apprentissage.</li>
+    <li><strong>Référence :</strong> chaque modèle est comparé à la <strong>persistance</strong> (« dans 30 minutes, la station aura autant de vélos que maintenant »). Un modèle n'est utile que s'il fait mieux.</li>
+    <li><strong>Réglages :</strong> 40 itérations, profondeur 6, pas d'apprentissage 0,1, échantillonnage 0,8 ; l'entraînement refuse de tourner s'il y a moins de 2&nbsp;000 lignes exploitables.</li>
+    <li><strong>Prévisions :</strong> <code>predict.py</code> part du dernier état de chaque station. Une station est signalée « à risque » si la prévision donne au plus 1 vélo (risque de se vider) ou au plus 1 borne libre (risque de se remplir).</li>
+    <li><strong>Suivi a posteriori :</strong> <code>evaluate_predictions.py</code> compare chaque prévision passée à ce qui s'est réellement produit.</li>
+  </ul>
+  <figure>
+    <img src="../img/mlflow_run_crop.png" alt="Essai h60 dans MLflow" style="width:62%;margin:0 auto">
+    <figcaption data-fig>MLflow : détails de l'essai du modèle à +60 min lancé par Airflow le 20/12/2026 (statut Finished, durée 2 min 30, modèle enregistré <code>bikeflow_h60</code> version 3 ; métriques enregistrées : RMSE 5,895, MAE 3,573)</figcaption>
+  </figure>
+
+  <h2 id="s7-7"><span class="n">7.7</span>Orchestration avec Airflow</h2>
+  <p>Le DAG <code>bikeflow_lambda</code> enchaîne toute la partie batch, le ML et la publication. Il est planifié une fois par jour. Les tâches s'exécutent <strong>une à la fois</strong> (<code>max_active_tasks = 1</code>) : trois traitements Spark en parallèle dépassaient la mémoire disponible. Un traitement qui manque de données renvoie le code 2 : la tâche est alors marquée « sautée » plutôt qu'en échec.</p>
+  <figure>
+    <img src="../img/airflow_graph.png" alt="Graphe du DAG bikeflow_lambda dans Airflow">
+    <figcaption data-fig>Le DAG <code>bikeflow_lambda</code> dans Airflow : les 12 tâches de l'exécution complète du 19/12/2026, toutes réussies</figcaption>
+  </figure>
+  <table class="long">
+    <caption data-tab>Les 12 tâches du DAG, dans l'ordre d'exécution</caption>
+    <thead><tr><th style="width:27%">Tâche</th><th>Rôle</th></tr></thead>
+    <tbody>
+      <tr><td><code>check_speed_layer</code></td><td>Vérifie que la couche speed produit des données récentes (moins de 24 h)</td></tr>
+      <tr><td><code>build_station_dim</code></td><td>Construit la dimension station (nom, position, capacité, quartier)</td></tr>
+      <tr><td><code>batch_trips</code>, <code>batch_weather</code></td><td>Chargent et contrôlent les trajets et la météo archivée</td></tr>
+      <tr><td><code>subscribers_rgpd</code></td><td>Chaîne abonnés fictifs : Bronze → Silver pseudonymisé → Gold agrégé</td></tr>
+      <tr><td><code>gold_serving</code></td><td>Réconcilie batch et speed, construit le cube</td></tr>
+      <tr><td><code>train_model</code></td><td>Entraîne les deux modèles sur 7 jours et les enregistre dans MLflow</td></tr>
+      <tr><td><code>predict</code></td><td>Calcule les prévisions à +30 et +60 min pour chaque station</td></tr>
+      <tr><td><code>evaluate_predictions</code></td><td>Compare les prévisions passées à la réalité</td></tr>
+      <tr><td><code>publish_serving</code></td><td>Publie les tables Gold utiles dans PostgreSQL</td></tr>
+      <tr><td><code>catalog</code>, <code>maintenance</code></td><td>Met à jour le catalogue ; compacte et nettoie les tables Delta</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="s7-8"><span class="n">7.8</span>Couche de service et sécurité</h2>
+  <p>Les tableaux de bord ne lisent jamais le lakehouse directement : ils interrogent la base PostgreSQL <code>serving</code>, qui contient notamment l'état en direct (<code>live_station_state</code>), les prévisions (<code>predictions_latest</code>), leur qualité (<code>prediction_quality</code>), le cube et ses indicateurs, les métriques des modèles et le catalogue.</p>
+  <ul>
+    <li>Le compte <code>etl_writer</code> écrit (traitements Spark) ; le compte <code>bi_reader</code> ne peut que lire (Superset et Grafana).</li>
+    <li>Les mots de passe et le sel de pseudonymisation sont dans <code>.env</code>, hors du code et non versionné.</li>
+  </ul>
+
+  <h2 id="s7-9"><span class="n">7.9</span>Gouvernance et RGPD</h2>
+  <p>Un <strong>catalogue</strong> décrit chaque table : couche, description, propriétaire, type et classification de chaque colonne, durée de conservation et lignée. Le traitement <code>catalog.py</code> le publie en HTML et dans PostgreSQL, et <strong>échoue</strong> si une colonne classée « personnelle » apparaît en Silver ou en Gold.</p>
+  <p>Les flux de stations, la météo et les trajets publics ne contiennent pas de donnée personnelle directe. Pour démontrer les mesures RGPD, le projet utilise une table d'<strong>abonnés fictifs</strong> (nom, e-mail, année de naissance de fausses personnes).</p>
+  <div class="duo">
+    <table style="margin:0">
+      <caption data-tab>Mesures RGPD mises en œuvre</caption>
+      <thead><tr><th style="width:38%">Principe</th><th>Mesure</th></tr></thead>
+      <tbody>
+        <tr><td>Minimisation</td><td>ni nom, ni e-mail en Silver ; âge en tranches</td></tr>
+        <tr><td>Pseudonymisation</td><td>clé SHA-256 salée, sel hors du code</td></tr>
+        <tr><td>Consentement</td><td>seuls les abonnés consentants entrent en Silver</td></tr>
+        <tr><td>Agrégats</td><td>groupes de moins de 5 personnes supprimés</td></tr>
+        <tr><td>Effacement</td><td>suppression Bronze et Silver, purge <code>VACUUM</code>, trace sans donnée personnelle</td></tr>
+        <tr><td>Conservation</td><td>Bronze 30 j, quarantaine 14 j, Silver 365 j</td></tr>
+      </tbody>
+    </table>
+    <figure style="margin:0">
+      <img src="../img/catalog_crop.png" alt="Extrait du catalogue de métadonnées">
+      <figcaption data-fig>Extrait du catalogue généré : table <code>silver.station_status</code></figcaption>
+    </figure>
+  </div>
+  <p style="margin-top:3mm">L'<strong>effacement</strong> a été vérifié le 19/12/2026 : après exécution, l'abonné fictif n'apparaît plus ni en Bronze ni en Silver, une trace pseudonymisée est conservée et l'ancienne version des fichiers n'est plus lisible après <code>VACUUM</code>. La purge de conservation a été exécutée sans erreur.</p>
+</section>
+
+<!-- ======================================================= 8 TABLEAUX DE BORD -->
+<section class="flow">
+  <h1 id="s8"><span class="n">8.</span>Tableaux de bord</h1>
+  <p>BikeFlow propose deux tableaux de bord, pour deux publics et deux questions différentes.</p>
+  <table>
+    <caption data-tab>Deux tableaux de bord complémentaires</caption>
+    <thead><tr><th style="width:18%"></th><th>Superset : pilotage métier</th><th>Grafana : surveillance</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Public</strong></td><td>responsable de l'exploitation du réseau</td><td>équipe data</td></tr>
+      <tr><td><strong>Question</strong></td><td>Où envoyer les camionnettes ?</td><td>La chaîne de données fonctionne-t-elle ?</td></tr>
+      <tr><td><strong>Contenu</strong></td><td>situation actuelle, ruptures par quartier, stations à risque, fiabilité du modèle</td><td>débit, latence, rejets qualité, stations vides et pleines</td></tr>
+      <tr><td><strong>Fraîcheur</strong></td><td>données de la base de service</td><td>rafraîchi toutes les 10 s, fenêtre de 6 h</td></tr>
+    </tbody>
+  </table>
+  <h2 id="s8-1"><span class="n">8.1</span>Superset : le tableau de bord métier</h2>
+  <figure>
+    <img src="../img/superset_dashboard.png" alt="Tableau de bord Superset complet">
+    <figcaption data-fig>Tableau de bord Superset « BikeFlow — pilotage des stations et prévisions » (capture du 20/12/2026, 16:40 UTC)</figcaption>
+  </figure>
+  <p>Le tableau de bord se lit de haut en bas, en quatre questions :</p>
+  <ol>
+    <li><strong>Quelle est la situation ?</strong> Deux grands nombres : 324 stations vides et 226 stations pleines au dernier relevé.</li>
+    <li><strong>Le modèle est-il fiable ?</strong> Erreur moyenne du modèle (vert) comparée à la persistance (gris), à +30 et +60 min. Les valeurs sont celles de l'ensemble des prévisions évaluées, comme en section 9.2.</li>
+    <li><strong>Où et quand ?</strong> Une carte de chaleur montre, pour les 15 quartiers les plus touchés, la part du temps où leurs stations sont vides, heure par heure.</li>
+    <li><strong>Que faire ?</strong> La liste des 316 stations à risque dans 30 minutes, avec leur nom, leur stock actuel et les prévisions.</li>
+  </ol>
+  <figure>
+    <img src="../img/superset_chart_4.png" alt="Carte de chaleur des ruptures">
+    <figcaption data-fig>Détail : carte de chaleur des ruptures par quartier (lignes) et par heure de la journée (colonnes) ; plus la case est foncée, plus les stations sont souvent vides</figcaption>
+  </figure>
+
+  <p>Pour rendre le tableau lisible, nous avons créé des <strong>jeux de données virtuels</strong> (requêtes SQL nommées) qui affichent le nom des stations au lieu de leur identifiant technique et des titres de colonnes en français. Le script <code>superset/repair_dashboard.py</code> recrée graphiques, couleurs et mise en page à l'identique.</p>
+
+  <h2 id="s8-2"><span class="n">8.2</span>Grafana : la surveillance en temps réel</h2>
+  <figure>
+    <img src="../img/grafana_dashboard.png" alt="Tableau de bord Grafana">
+    <figcaption data-fig>Tableau de bord Grafana « BikeFlow : monitoring temps réel » et ses 9 panneaux (capture du 20/12/2026, 02:24 UTC)</figcaption>
+  </figure>
+  <ul>
+    <li><strong>En haut :</strong> stations suivies (2&nbsp;721 : 2&nbsp;521 réelles et 200 simulées), stations vides, stations pleines et heure du dernier relevé.</li>
+    <li><strong>Au milieu :</strong> lignes valides par micro-lot, latence (âge du dernier relevé) et lignes rejetées par micro-lot.</li>
+    <li><strong>En bas :</strong> règles de qualité en anomalie sur 24 h et stations à risque à +30 min.</li>
+  </ul>
+  <p>La latence est l'écart entre l'heure du traitement et le relevé le plus récent de chaque micro-lot. Sur la capture, elle monte jusqu'à près de 3 heures puis retombe : pendant cette période, la chaîne traitait des relevés en retard, puis elle a rattrapé son retard. C'est précisément le type d'incident que ce tableau de bord doit rendre visible au premier coup d'œil. Les règles en anomalie concernent les messages « sales » que le simulateur envoie volontairement pour tester la quarantaine.</p>
+</section>
+
+<!-- ======================================================= 9 RÉSULTATS -->
+<section class="flow">
+  <h1 id="s9"><span class="n">9.</span>Résultats</h1>
+  <h2 id="s9-1"><span class="n">9.1</span>Une chaîne complète qui fonctionne</h2>
+  <div class="kpis">
+    <div class="kpi"><b>12 / 12</b><span>tâches Airflow réussies le 19/12 (01:26 → 02:37 UTC)</span></div>
+    <div class="kpi"><b>24 / 24</b><span>tests automatiques réussis</span></div>
+    <div class="kpi"><b>2&nbsp;497</b><span>stations avec une prévision, dont 316 à risque</span></div>
+    <div class="kpi"><b>8,87 M</b><span>trajets réels traités par le chemin batch</span></div>
+  </div>
+  <table>
+    <caption data-tab>Volumes de données mesurés sur la plateforme</caption>
+    <thead><tr><th>Donnée</th><th class="num">Volume</th><th>Remarque</th></tr></thead>
+    <tbody>
+      <tr><td>Trajets en Bronze</td><td class="num">8&nbsp;870&nbsp;416</td><td>lignes des fichiers CSV</td></tr>
+      <tr><td>Trajets en Silver</td><td class="num">8&nbsp;867&nbsp;379</td><td>après contrôle et dédoublonnage</td></tr>
+      <tr><td>Trajets en quarantaine</td><td class="num">2&nbsp;985</td><td>lignes violant au moins une règle</td></tr>
+      <tr><td>Messages <code>gbfs.station_status</code></td><td class="num">4&nbsp;353&nbsp;257</td><td>dans Kafka au moment de la capture</td></tr>
+      <tr><td>Cube <code>station_hour_cube</code></td><td class="num">514&nbsp;981</td><td>batch 396&nbsp;457 · speed 92&nbsp;355 · les deux 26&nbsp;169</td></tr>
+      <tr><td>Stations suivies en direct</td><td class="num">2&nbsp;721</td><td>2&nbsp;521 réelles + 200 simulées</td></tr>
+      <tr><td>Prévisions publiées</td><td class="num">2&nbsp;497</td><td>le 20/12, toutes réelles ; 316 à risque à +30 min</td></tr>
+      <tr><td>Tables du catalogue</td><td class="num">15</td><td>4 Bronze, 5 Silver, 6 Gold</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="s9-2"><span class="n">9.2</span>Qualité des prévisions</h2>
+  <p>Le dernier entraînement, lancé par le DAG le 20/12/2026 sur les 7 derniers jours, a utilisé <strong>301&nbsp;014 lignes</strong> pour apprendre et <strong>76&nbsp;470</strong> pour tester. Deux mesures d'erreur, en nombre de vélos, sont calculées : la <strong>RMSE</strong> (racine de l'erreur quadratique moyenne, qui pénalise fort les grosses erreurs) et la <strong>MAE</strong> (erreur absolue moyenne).</p>
+  <figure>
+<svg viewBox="0 0 1000 330" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, sans-serif">
+  <g font-size="15">
+    <rect x="290" y="4" width="15" height="15" rx="3" fill="#0E9F6E"/><text x="311" y="17" fill="#0B1F24">Modèle GBT</text>
+    <rect x="440" y="4" width="15" height="15" rx="3" fill="#64748B"/><text x="461" y="17" fill="#0B1F24">Persistance (référence)</text>
+  </g>
+  <!-- axe commun 0..7 vélos : y=280 -> 0, y=70 -> 7 ; 30 px par vélo -->
+  <g font-size="13" fill="#55656D" text-anchor="end">
+    <text x="34" y="284">0</text><text x="34" y="224">2</text><text x="34" y="164">4</text><text x="34" y="104">6</text>
+  </g>
+  <g stroke="#E2E8F0" stroke-width="1">
+    <line x1="40" y1="220" x2="996" y2="220"/><line x1="40" y1="160" x2="996" y2="160"/><line x1="40" y1="100" x2="996" y2="100"/>
+  </g>
+  <line x1="40" y1="280" x2="996" y2="280" stroke="#94A3B8" stroke-width="1.2"/>
+  <g font-size="15.5" font-weight="700" fill="#0B1F24" text-anchor="middle">
+    <text x="190" y="50">RMSE (jeu de test)</text><text x="510" y="50">MAE (jeu de test)</text><text x="830" y="50">MAE a posteriori (prévisions publiées)</text>
+  </g>
+  <!-- panneau 1 : RMSE -->
+  <g>
+    <path d="M70,280 V132.2 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#0E9F6E"/>
+    <path d="M124,280 V144.2 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#64748B"/>
+    <path d="M210,280 V107.3 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#0E9F6E"/>
+    <path d="M264,280 V105.2 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#64748B"/>
+  </g>
+  <!-- panneau 2 : MAE test -->
+  <g>
+    <path d="M390,280 V200.0 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#0E9F6E"/>
+    <path d="M444,280 V218.3 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#64748B"/>
+    <path d="M530,280 V176.9 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#0E9F6E"/>
+    <path d="M584,280 V191.9 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#64748B"/>
+  </g>
+  <!-- panneau 3 : MAE a posteriori -->
+  <g>
+    <path d="M710,280 V212.3 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#0E9F6E"/>
+    <path d="M764,280 V237.2 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#64748B"/>
+    <path d="M850,280 V212.9 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#0E9F6E"/>
+    <path d="M904,280 V248.0 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#64748B"/>
+  </g>
+  <g font-size="14.5" fill="#0B1F24" text-anchor="middle" font-weight="700">
+    <text x="96" y="122">5,06</text><text x="150" y="134">4,66</text><text x="236" y="97">5,89</text><text x="290" y="95">5,96</text>
+    <text x="416" y="190">2,80</text><text x="470" y="208">2,19</text><text x="556" y="167">3,57</text><text x="610" y="182">3,07</text>
+    <text x="736" y="202">2,39</text><text x="790" y="227">1,56</text><text x="876" y="203">2,37</text><text x="930" y="238">1,20</text>
+  </g>
+  <g font-size="14.5" fill="#3B4A50" text-anchor="middle">
+    <text x="123" y="300">+30 min</text><text x="263" y="300">+60 min</text>
+    <text x="443" y="300">+30 min</text><text x="583" y="300">+60 min</text>
+    <text x="763" y="300">+30 min</text><text x="903" y="300">+60 min</text>
+  </g>
+  <text x="40" y="325" font-size="13" fill="#55656D">Erreur en nombre de vélos (plus bas = meilleur). Même échelle pour les trois panneaux.</text>
+</svg>
+    <figcaption data-fig>Erreurs du modèle et de la persistance : jeu de test du 20/12/2026 et prévisions déjà publiées, évaluées après coup le 20/12 (209 à +30 min, 5&nbsp;150 à +60 min)</figcaption>
+  </figure>
+  <table>
+    <caption data-tab>Résultats de l'entraînement du 20/12/2026 (jeu de test)</caption>
+    <thead><tr><th>Horizon</th><th class="num">RMSE modèle</th><th class="num">RMSE persistance</th><th class="num">MAE modèle</th><th class="num">MAE persistance</th><th class="num">R²</th></tr></thead>
+    <tbody>
+      <tr><td>+30 min</td><td class="num">5,06</td><td class="num">4,66</td><td class="num">2,80</td><td class="num">2,19</td><td class="num">0,880</td></tr>
+      <tr><td>+60 min</td><td class="num">5,89</td><td class="num">5,96</td><td class="num">3,57</td><td class="num">3,07</td><td class="num">0,837</td></tr>
+    </tbody>
+  </table>
+  <div class="box warn"><div class="ttl">Lecture honnête des résultats</div>
+  <ul>
+    <li>En <strong>RMSE</strong>, le modèle fait à peine mieux que la persistance à +60 min (−1,1 %) et moins bien à +30 min (+8,5 %).</li>
+    <li>En <strong>MAE</strong>, la persistance reste meilleure aux deux horizons, et l'écart est plus net sur les prévisions évaluées après coup.</li>
+    <li>Conclusion : le modèle <strong>ne bat pas encore la persistance</strong>. Le R² élevé ne suffit pas : il traduit surtout le fait que le stock actuel explique déjà bien le stock futur.</li>
+  </ul></div>
+  <p>Plusieurs causes l'expliquent. L'historique de disponibilité réelle ne couvre encore que quelques jours, et une partie de l'historique d'entraînement est simulée. De plus, jusqu'au 19/12, les relevés réels étaient horodatés à la dernière modification de la station plutôt qu'à l'heure du relevé. Ce défaut est corrigé, et l'entraînement du 20/12 inclut des relevés bien datés ; il donne des résultats proches du premier entraînement du 19/12 (RMSE 4,98 et 6,11). L'historique réel reste trop court pour conclure, d'autant qu'une mise en veille du poste a interrompu la collecte pendant dix heures le 20/12.</p>
+  <h2 id="s9-3"><span class="n">9.3</span>Réponse à la problématique</h2>
+  <p>BikeFlow répond déjà à une partie de la question : il signale en continu les stations vides et pleines, montre où et quand les ruptures se produisent, et publie une liste de stations à risque. En revanche, il ne permet pas encore de prévoir les ruptures <strong>mieux qu'une règle simple</strong>. La chaîne est prête : ré-entraîner le modèle sur plusieurs semaines de relevés réels est la prochaine étape, et le DAG le fera chaque jour automatiquement.</p>
+</section>
+
+<!-- ======================================================= 10 DIFFICULTÉS -->
+<section class="flow">
+  <h1 id="s10"><span class="n">10.</span>Difficultés rencontrées et solutions</h1>
+  <p>La vérification systématique a révélé de nombreuses anomalies. Les principales sont résumées ci-dessous ; elles sont détaillées dans <code>docs/CDC_AUDIT.md</code>.</p>
+  <table>
+    <caption data-tab>Principales difficultés et solutions apportées</caption>
+    <thead><tr><th style="width:34%">Difficulté</th><th style="width:30%">Cause</th><th>Solution</th></tr></thead>
+    <tbody>
+      <tr><td>Docker gèle quand tout tourne en même temps</td><td>8,7 Go de mémoire pour 16 services et un entraînement de 3 Go</td><td>Profils Compose, lancement par phases, tâches Airflow une par une, fichier <code>.wslconfig</code></td></tr>
+      <tr><td>100 % des messages Kafka Connect rejetés</td><td>enveloppe JSON ajoutée par Connect non lue</td><td>Lecture de l'enveloppe dans <code>transforms</code> ; test ajouté</td></tr>
+      <tr><td>Connecteur appelé toutes les 30 s au lieu de 5 min</td><td>mode « rattrapage » du connecteur HTTP</td><td>Réglage de l'intervalle de rattrapage</td></tr>
+      <tr><td>Informations des stations jamais publiées</td><td>attente de 6 h avant la première requête</td><td>Position initiale du connecteur</td></tr>
+      <tr><td>Relevés mal horodatés</td><td>heure de dernière modification au lieu de l'heure du relevé</td><td>Heure du message Kafka, repli sur l'heure d'ingestion ; test ajouté</td></tr>
+      <tr><td>Couche speed figée pendant 16 h</td><td>moteur Spark arrêté sans que le programme ne quitte</td><td>Surveillance intégrée : arrêt puis relance automatique par Docker</td></tr>
+      <tr><td>DAG Airflow en échec</td><td>droits d'écriture sur le lac ; mémoire (3 jobs Spark en parallèle)</td><td>Masque de droits <code>002</code> ; <code>max_active_tasks = 1</code></td></tr>
+      <tr><td>Superset en erreur</td><td>métriques invalides, graphique absent de Superset 4.0, conflit de cookie avec Airflow</td><td>Script de réparation, graphique compatible, nom de cookie distinct</td></tr>
+      <tr><td>Superset affichait 0 station vide</td><td>table en direct vidée puis remplie en deux temps ; résultat vide mis en cache</td><td>Remplacement en une seule transaction PostgreSQL (20/12)</td></tr>
+      <tr><td>Tableaux peu lisibles</td><td>identifiants techniques, couleurs incohérentes</td><td>Noms de stations, titres en français, couleurs fixes par série</td></tr>
+      <tr><td>Doublons possibles</td><td>collecteur de secours lancé en même temps que Connect ; quarantaine non idempotente</td><td>Profil <code>direct</code> séparé ; quarantaine des trajets corrigée</td></tr>
+    </tbody>
+  </table>
+  <div class="box"><div class="ttl">Ce que nous en retenons</div>
+  <p>La plupart de ces problèmes étaient invisibles tant que l'on ne regardait que les journaux d'erreurs : un connecteur peut être « actif » et ne rien produire d'utilisable, un tableau de bord peut s'afficher et montrer un chiffre faux. <strong>Vérifier les données elles-mêmes, de bout en bout</strong>, a été la leçon principale du projet.</p></div>
+
+<!-- ======================================================= 11 LIMITES -->
+  <h1 id="s11" style="margin-top:9mm"><span class="n">11.</span>Limites et perspectives</h1>
+  <h2 id="s11-1"><span class="n">11.1</span>Limites actuelles</h2>
+  <ul>
+    <li><strong>Une seule machine :</strong> tout lancer en même temps qu'un entraînement sature la mémoire de Docker ; la démonstration se fait par phases.</li>
+    <li><strong>Peu d'historique réel :</strong> le modèle ne bat pas encore la persistance.</li>
+    <li><strong>Quartiers approximatifs :</strong> une grille de 2 km remplace les vrais quartiers de New York.</li>
+    <li><strong>Sécurité de poste local :</strong> Kafka sans chiffrement ni authentification, un seul broker, lac non chiffré.</li>
+    <li><strong>RGPD :</strong> une donnée pseudonymisée reste personnelle ; l'effacement ne couvre pas les sauvegardes hors du lac ; les abonnés sont fictifs.</li>
+    <li><strong>Airflow en mode « standalone » :</strong> pratique pour un poste, inadapté à la production.</li>
+  </ul>
+  <h2 id="s11-2"><span class="n">11.2</span>Perspectives</h2>
+  <ul>
+    <li><strong>Ré-entraîner</strong> le modèle sur plusieurs semaines de relevés réels et mesurer l'effet de la correction d'horodatage.</li>
+    <li>Ajouter le fichier officiel des <strong>quartiers de New York</strong> (GeoJSON) : le code sait déjà l'utiliser.</li>
+    <li>Tester d'autres variables (jours fériés, événements) et d'autres modèles, avec une recherche d'hyperparamètres.</li>
+    <li>Ajouter des <strong>alertes</strong> Grafana (latence, rejets) et sécuriser Kafka (TLS, authentification).</li>
+    <li>Passer d'une liste de stations à risque à des <strong>tournées de rééquilibrage</strong> optimisées.</li>
+    <li>Déployer sur un cluster (Kubernetes ou services gérés) pour lever la limite de mémoire.</li>
+  </ul>
+
+<!-- ======================================================= 12 CONCLUSION -->
+  <h1 id="s12" style="margin-top:9mm"><span class="n">12.</span>Conclusion</h1>
+  <p>BikeFlow montre qu'il est possible de construire, sur un simple ordinateur portable et uniquement avec des outils libres, une <strong>chaîne décisionnelle Big Data complète</strong> : ingestion en flux avec Kafka Connect, lakehouse Delta Lake contrôlé par Great Expectations, cube Spark SQL, modèles MLlib suivis dans MLflow, orchestration Airflow, tableaux de bord Superset et Grafana, catalogue et mesures RGPD.</p>
+  <p>Toutes les exigences techniques du cahier des charges ont été mises en œuvre et vérifiées par exécution. Le modèle de prévision, lui, reste à améliorer : il ne fait pas encore mieux que la persistance, faute d'un historique réel suffisant. Nous avons préféré le dire clairement plutôt que d'afficher un chiffre flatteur.</p>
+  <p>Au-delà des outils, ce projet nous a appris à <strong>penser en chaîne</strong> : une donnée n'a de valeur que si elle arrive à temps, propre, compréhensible et protégée jusqu'à celui qui décide. Nous remercions encore Mme Soukaina Gouraguine pour son encadrement.</p>
+
+<!-- ======================================================= RÉFÉRENCES -->
+  <h1 id="sR" style="margin-top:8mm">Références</h1>
+  <ol class="refs">
+    <li>Marz, N. et Warren, J. (2015). <i>Big Data: Principles and best practices of scalable realtime data systems</i>. Manning.</li>
+    <li>Kreps, J. (2014). « Questioning the Lambda Architecture ». <i>O'Reilly Radar</i>, juillet 2014.</li>
+    <li>Armbrust, M. et al. (2020). « Delta Lake: High-Performance ACID Table Storage over Cloud Object Stores ». <i>Proceedings of the VLDB Endowment</i>, 13(12), 3411-3424.</li>
+    <li>Armbrust, M., Ghodsi, A., Xin, R. et Zaharia, M. (2021). « Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics ». <i>CIDR 2021</i>.</li>
+    <li>Zaharia, M. et al. (2016). « Apache Spark: A Unified Engine for Big Data Processing ». <i>Communications of the ACM</i>, 59(11), 56-65.</li>
+    <li>Meng, X. et al. (2016). « MLlib: Machine Learning in Apache Spark ». <i>Journal of Machine Learning Research</i>, 17(34), 1-7.</li>
+    <li>Friedman, J. H. (2001). « Greedy Function Approximation: A Gradient Boosting Machine ». <i>The Annals of Statistics</i>, 29(5), 1189-1232.</li>
+    <li>Hyndman, R. J. et Athanasopoulos, G. (2021). <i>Forecasting: Principles and Practice</i>, 3<sup>e</sup> éd. OTexts (otexts.com/fpp3).</li>
+    <li>Sweeney, L. (2002). « k-anonymity: A Model for Protecting Privacy ». <i>International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems</i>, 10(5), 557-570.</li>
+    <li>Règlement (UE) 2016/679 du 27 avril 2016 (règlement général sur la protection des données). <i>Journal officiel de l'Union européenne</i>, L 119, 4 mai 2016.</li>
+    <li>MobilityData. <i>General Bikeshare Feed Specification (GBFS)</i>. gbfs.org.</li>
+    <li>Citi Bike. <i>System Data</i> (historique des trajets et flux GBFS). citibikenyc.com/system-data.</li>
+    <li>Open-Meteo. <i>Weather Forecast API</i> et <i>Historical Weather API</i>. open-meteo.com.</li>
+    <li>Documentations officielles des versions utilisées : Apache Kafka 3.8 et Kafka Connect, Apache Spark 3.5, Delta Lake 3.2, Great Expectations 0.18, Apache Airflow 2.10, MLflow 2.17, Apache Superset 4.0, Grafana 11.2 (consultées en décembre 2026).</li>
+  </ol>
+</section>
+
+<!-- ======================================================= ANNEXES -->
+<section class="flow">
+  <h1 id="sA"><span class="n">A.</span>Annexe : lancer le projet</h1>
+  <p>Le <strong>guide de démonstration</strong> (livrable 03, également <code>docs/DEMO.md</code> dans le dépôt) donne, étape par étape, les commandes exactes, les sorties réelles attendues et les erreurs fréquentes ; le README détaille l'installation. Sur une machine à 8 Go, lancez les services par phases et arrêtez les tableaux de bord pendant l'entraînement.</p>
+  <p><strong>Interfaces</strong> (sur <code>http://localhost</code>) : Airflow <code>8080</code>, MLflow <code>5000</code>, Superset <code>8088</code>, Grafana <code>3000</code>, Kafka UI <code>8085</code>, Kafka Connect <code>8083</code>. Les identifiants sont dans le fichier <code>.env</code>, non reproduit ici.</p>
+
+  <h1 id="sB" style="margin-top:6mm"><span class="n">B.</span>Annexe : organisation du dépôt</h1>
+<pre>bikeflow/
+├── docker-compose.yml  <span class="c"># les 16 services et leurs profils</span>
+├── .env.example        <span class="c"># modèle de configuration (le vrai .env n'est pas versionné)</span>
+├── connect/            <span class="c"># configuration des 2 connecteurs Kafka Connect</span>
+├── collector/          <span class="c"># collecteur météo et simulateur</span>
+├── src/bikeflow/       <span class="c"># bibliothèque commune : transformations, qualité, features, RGPD…</span>
+├── jobs/               <span class="c"># traitements Spark (speed, batch, cube, ML, catalogue, RGPD)</span>
+├── airflow/dags/       <span class="c"># DAG bikeflow_lambda</span>
+├── superset/  grafana/ <span class="c"># tableaux de bord (export et provisionnement)</span>
+├── governance/         <span class="c"># catalogue des tables (catalog.yml)</span>
+├── docker/             <span class="c"># Dockerfiles et initialisation PostgreSQL</span>
+├── scripts/            <span class="c"># téléchargement et génération des données, requêtes de démonstration</span>
+├── data/               <span class="c"># données simulées versionnées ; données réelles non versionnées</span>
+├── tests/              <span class="c"># 24 tests automatiques</span>
+└── docs/               <span class="c"># architecture, RGPD, audit, guide de démonstration, fiches</span>
+    └── livrables/      <span class="c"># 01_Rapport, 02_Presentation, 03_Demonstration, 04_Fiche_contribution</span></pre>
+
+
+</section>
+
+</body>
+</html>

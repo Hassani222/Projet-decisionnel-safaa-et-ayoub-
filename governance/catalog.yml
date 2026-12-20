@@ -1,0 +1,157 @@
+# CATALOGUE DE MÉTADONNÉES de BikeFlow (rôle C).
+# Une entrée par table : couche, description, propriétaire, classification de chaque colonne, durée de conservation, lignée.
+# jobs/catalog.py compare ce fichier au schéma réel des tables Delta (détection de dérive) et publie le catalogue
+# (HTML + table PostgreSQL "data_catalog", consultable dans Superset).
+#
+# Classification des colonnes :
+#   public         donnée ouverte (flux GBFS, météo)
+#   interne        donnée technique sans caractère personnel
+#   personnelle    donnée à caractère personnel directement identifiante (RGPD)
+#   pseudonymisee  donnée personnelle pseudonymisée (reste une donnée personnelle au sens du RGPD)
+# Règle contrôlée automatiquement : aucune colonne "personnelle" dans Silver/Gold, ni dans PostgreSQL.
+
+owners:
+  A: "Rôle A : ingestion, lakehouse, qualité"
+  B: "Rôle B : analytics et ML"
+  C: "Rôle C : orchestration, visualisation, gouvernance"
+
+tables:
+  - name: bronze.kafka_raw
+    path: bronze/kafka_raw
+    layer: bronze
+    owner: A
+    description: "Messages Kafka bruts (stations, informations, météo), sans perte, avec offset et horodatage d'ingestion."
+    retention_days: 30
+    upstream: ["kafka:gbfs.station_status", "kafka:gbfs.station_information", "kafka:weather.current"]
+    classification_default: public
+
+  - name: bronze.trips_raw
+    path: bronze/trips_raw
+    layer: bronze
+    owner: A
+    description: "Trajets CSV tels que reçus (tout en texte), avec fichier source."
+    retention_days: 30
+    upstream: ["file:citibike-tripdata"]
+    classification_default: public
+
+  - name: bronze.weather_raw
+    path: bronze/weather_raw
+    layer: bronze
+    owner: A
+    description: "Météo horaire CSV (Open-Meteo archive), brute."
+    retention_days: 30
+    upstream: ["file:open-meteo-archive"]
+    classification_default: public
+
+  - name: bronze.subscribers_raw
+    path: bronze/subscribers_raw
+    layer: bronze
+    owner: C
+    description: "Abonnés SYNTHÉTIQUES (fausses personnes). Contient des colonnes personnelles : accès restreint."
+    retention_days: 30
+    upstream: ["file:subscribers.csv"]
+    classification_default: interne
+    columns:
+      user_id: personnelle
+      first_name: personnelle
+      last_name: personnelle
+      email: personnelle
+      birth_year: personnelle
+      home_station_short_name: interne
+      consent_analytics: interne
+
+  - name: silver.station_status
+    path: silver/station_status
+    layer: silver
+    owner: A
+    description: "Disponibilité des stations : typée, dédupliquée, validée par Great Expectations."
+    retention_days: 365
+    upstream: ["bronze.kafka_raw"]
+    classification_default: public
+
+  - name: silver.station_information
+    path: silver/station_information
+    layer: silver
+    owner: A
+    description: "Référentiel des stations (nom, position, capacité)."
+    retention_days: 365
+    upstream: ["bronze.kafka_raw"]
+    classification_default: public
+
+  - name: silver.weather_hourly
+    path: silver/weather_hourly
+    layer: silver
+    owner: A
+    description: "Météo moyennée par heure (le batch prime sur le flux)."
+    retention_days: 365
+    upstream: ["bronze.kafka_raw", "bronze.weather_raw"]
+    classification_default: public
+
+  - name: silver.trips
+    path: silver/trips
+    layer: silver
+    owner: A
+    description: "Trajets typés et dédupliqués. Pas d'identifiant d'usager dans la source publique."
+    retention_days: 365
+    upstream: ["bronze.trips_raw"]
+    classification_default: public
+
+  - name: silver.subscribers
+    path: silver/subscribers
+    layer: silver
+    owner: C
+    description: "Abonnés pseudonymisés (clé SHA-256 salée, tranche d'âge) ayant consenti à l'analyse."
+    retention_days: 365
+    upstream: ["bronze.subscribers_raw"]
+    classification_default: interne
+    columns:
+      user_key: pseudonymisee
+      age_band: pseudonymisee
+
+  - name: gold.dim_station
+    path: gold/dim_station
+    layer: gold
+    owner: B
+    description: "Dimension station : nom, position, capacité, quartier."
+    upstream: ["silver.station_information"]
+    classification_default: public
+
+  - name: gold.speed_station_hour
+    path: gold/speed_station_hour
+    layer: gold
+    owner: B
+    description: "Chemin speed : agrégats horaires de disponibilité par station."
+    upstream: ["silver.station_status"]
+    classification_default: public
+
+  - name: gold.batch_flows_by_shortname
+    path: gold/batch_flows_by_shortname
+    layer: gold
+    owner: B
+    description: "Chemin batch : départs, arrivées et solde net par station et par heure."
+    upstream: ["silver.trips"]
+    classification_default: public
+
+  - name: gold.station_hour_cube
+    path: gold/station_hour_cube
+    layer: gold
+    owner: B
+    description: "Cube analytique réconcilié (batch + speed) : station x heure x météo x quartier."
+    upstream: ["gold.batch_flows_by_shortname", "gold.speed_station_hour", "gold.dim_station", "silver.weather_hourly"]
+    classification_default: public
+
+  - name: gold.predictions
+    path: gold/predictions
+    layer: gold
+    owner: B
+    description: "Prévisions de vélos disponibles à +30 et +60 min (historique des prévisions)."
+    upstream: ["silver.station_status", "models/h30", "models/h60"]
+    classification_default: public
+
+  - name: gold.subscriber_usage_by_neighborhood
+    path: gold/subscriber_usage_by_neighborhood
+    layer: gold
+    owner: C
+    description: "Usage moyen par quartier et tranche d'âge ; groupes de moins de k=5 personnes supprimés."
+    upstream: ["silver.subscribers", "gold.dim_station"]
+    classification_default: interne

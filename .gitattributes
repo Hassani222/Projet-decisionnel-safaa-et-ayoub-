@@ -1,0 +1,6 @@
+# Force LF : les scripts lancés dans les conteneurs Linux cassent avec des fins de ligne Windows (CRLF).
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.sql text eol=lf

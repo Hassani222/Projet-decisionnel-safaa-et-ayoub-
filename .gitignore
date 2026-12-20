@@ -1,0 +1,50 @@
+# Secrets : le vrai fichier de configuration n'est jamais versionné (modèle : .env.example)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Spark / MLflow locaux
+spark-warehouse/
+metastore_db/
+derby.log
+mlruns/
+
+# Données : seules les données simulées (légères) sont versionnées ; les données réelles se téléchargent par script
+data/trips/*
+data/weather/*
+data/subscribers/*
+data/reference/*
+!data/trips/.gitkeep
+!data/weather/.gitkeep
+!data/subscribers/.gitkeep
+!data/reference/.gitkeep
+!data/trips/sim_trips.csv
+!data/weather/sim_weather.csv
+
+# Sorties générées
+governance/catalog_out/
+docs/livrables/sources/report/_build.html
+docs/livrables/sources/report/_pass1.pdf
+docs/livrables/sources/raw.pptx
+docs/livrables/sources/_demo_build.html
+docs/livrables/sources/_fiche_build.html
+*.pdf.tmp
+package-lock.json
+node_modules/
+*.log
+
+# Système et éditeurs
+~$*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/
