@@ -165,25 +165,26 @@ Le DAG `bikeflow_lambda` enchaîne 12 tâches, une à la fois (`max_active_tasks
 trajets, météo, abonnés (batch) → cube Gold et réconciliation → entraînement → prévisions → évaluation → publication → catalogue et maintenance.
 L'exécution complète du 19/12/2026 a duré ≈ 1 h 10. **Ne la lancez pas devant le jury** : montrez la dernière exécution réussie.
 
-**Sorties réelles** (exécution du 20/12/2026, journaux des tâches dans Airflow) :
+**Sorties réelles** (exécution lancée le 20/12/2026 à 18:05 UTC, journaux des tâches dans Airflow) :
 
 ```text
 [gold] dim_station : 2720 stations, 112 quartiers, 23 sans capacité (exclues du ML)
 [silver] 1633 heures de météo
 [rgpd] silver=2509 abonnés pseudonymisés ; gold=146 groupes publiés (95 supprimés car effectif < 5)
-[gold] cube : lignes par chemin = {'speed': 117398, 'batch': 2173675, 'both': 26169}
+[gold] cube : lignes par chemin = {'speed': 131003, 'batch': 2173675, 'both': 26169}
 [réconciliation] heures communes=26169 corr=-0.107736847067613 mae=5.0591157476403374
-Lignes : total=379857 train=301014 test=76470
-h+30 min : RMSE=5.058 MAE=2.802 | persistance RMSE=4.662 MAE=2.192 | gain=-8.5%
-h+60 min : RMSE=5.895 MAE=3.573 | persistance RMSE=5.962 MAE=3.071 | gain=1.1%
-Created version '3' of model 'bikeflow_h60'.
+Lignes : total=411209 train=318836 test=82584
+Created version '4' of model 'bikeflow_h30'.
+h+30 min : RMSE=3.568 MAE=1.922 | persistance RMSE=2.917 MAE=1.472 | gain=-22.3%
+Created version '4' of model 'bikeflow_h60'.
+h+60 min : RMSE=4.182 MAE=2.451 | persistance RMSE=3.427 MAE=1.869 | gain=-22.1%
 ```
 
 ![Airflow : les 12 tâches du DAG bikeflow_lambda](livrables/captures/airflow_graph.png)
 
 **À montrer** : le graphe du DAG (toutes les tâches vertes), le journal de `train_model`, puis dans MLflow (http://localhost:5000)
-l'expérience `bikeflow-availability`, l'essai `h60` et le modèle enregistré `bikeflow_h60` version 3.
-Dire honnêtement que le modèle **ne bat pas encore la persistance** (gain négatif à +30 min, +1,1 % seulement à +60 min en RMSE).
+l'expérience `bikeflow-availability`, l'essai `h60` et le modèle enregistré `bikeflow_h60` version 4.
+Dire honnêtement que le modèle **ne bat pas encore la persistance** (erreur RMSE plus élevée d'environ 22 % aux deux horizons).
 
 ![MLflow : essai h60 du 20/12/2026](livrables/captures/mlflow_run.png)
 
@@ -200,7 +201,7 @@ docker compose --profile jobs run --rm jobs python jobs/evaluate_predictions.py
 **Sorties réelles** (20/12/2026) :
 
 ```text
-[predict] 2497 stations prédites ; 316 à risque de rupture/saturation dans 30 min
+[predict] 2497 stations prédites ; 602 à risque de rupture/saturation dans 30 min
 [évaluation] h+30 min : MAE=2.392 (persistance 1.565) sur 209 prévisions
 [évaluation] h+60 min : MAE=2.373 (persistance 1.202) sur 5150 prévisions
 ```
@@ -223,7 +224,7 @@ que Superset et Grafana lisent avec le compte en lecture seule `bi_reader`.
 Get-Content scripts/demo_queries.sql | docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d serving'
 ```
 
-**Sortie réelle** (20/12/2026, sections 1, 4, 5 et 6) :
+**Sortie réelle** (20/12/2026, 21:04 UTC, sections 1, 4, 5 et 6) :
 
 ```text
 == 1. Tables publiees pour les tableaux de bord
@@ -232,20 +233,20 @@ Get-Content scripts/demo_queries.sql | docker compose exec -T postgres sh -c 'ps
  live_station_state |   2721
  predictions_latest |   2497
  prediction_quality |    313
- station_hour_cube  | 503006
- model_metrics      |      6
+ station_hour_cube  | 516611
+ model_metrics      |      8
  data_catalog       |     15
 
 == 4. Dernier entrainement : modele contre persistance (jeu de test)
          trained_at         | horizon_min | rmse | rmse_persistance | mae  | mae_persistance | n_train | n_test
 ----------------------------+-------------+------+------------------+------+-----------------+---------+--------
- 2026-12-20 13:40:16.869341 |          30 | 5.06 |             4.66 | 2.80 |            2.19 |  301014 |  76470
- 2026-12-20 13:40:16.869341 |          60 | 5.89 |             5.96 | 3.57 |            3.07 |  301014 |  76470
+ 2026-12-20 20:25:46.092803 |          30 | 3.57 |             2.92 | 1.92 |            1.47 |  318836 |  82584
+ 2026-12-20 20:25:46.092803 |          60 | 4.18 |             3.43 | 2.45 |            1.87 |  318836 |  82584
 
 == 5. Previsions publiees et stations a risque dans 30 min
      releve_utilise      | stations_prevues | vont_se_vider | vont_se_remplir
 -------------------------+------------------+---------------+-----------------
- 2026-12-20 14:45:17.624 |             2497 |           299 |              17
+ 2026-12-20 20:53:49.216 |             2497 |           564 |              38
 
 == 6. Evaluation a posteriori des previsions publiees
  horizon_min | previsions | mae  | mae_persistance
@@ -260,7 +261,7 @@ Get-Content scripts/demo_queries.sql | docker compose exec -T postgres sh -c 'ps
 fiabilité du modèle (erreur contre persistance), où et quand (carte de chaleur des ruptures par quartier et par heure),
 que faire (liste des stations à risque dans 30 minutes, avec leur nom).
 
-![Superset : tableau de bord métier (20/12/2026, 16:40 UTC)](livrables/captures/superset_dashboard.png)
+![Superset : tableau de bord métier (20/12/2026, 21:05 UTC)](livrables/captures/superset_dashboard.png)
 
 **Grafana** (http://localhost:3000, surveillance technique) : débit, latence, lignes rejetées, stations vides et pleines,
 stations à risque ; rafraîchi toutes les 10 s.

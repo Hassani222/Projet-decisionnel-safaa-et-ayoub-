@@ -123,7 +123,7 @@ pre .c{color:#5B6B73}
   <p class="lead">BikeFlow est une plateforme Big Data qui aide à anticiper les stations de vélos en libre-service vides ou pleines.</p>
   <p>Elle collecte en continu l'état des <strong>2&nbsp;521 stations</strong> Citi Bike de New York avec <strong>Kafka Connect</strong>, puis range les données dans un lakehouse <strong>Delta Lake</strong> en trois couches (Bronze, Silver, Gold) contrôlées par <strong>Great Expectations</strong>. Un cube analytique construit avec <strong>Spark SQL</strong> croise stations, heures, météo et quartiers. Des modèles <strong>Spark MLlib</strong> estiment le nombre de vélos disponibles 30 et 60 minutes à l'avance.</p>
   <p><strong>Airflow</strong> orchestre la chaîne batch et l'entraînement, <strong>MLflow</strong> suit les modèles, <strong>Superset</strong> sert au pilotage métier et <strong>Grafana</strong> à la surveillance en temps réel. Les 16 services tournent avec <strong>Docker Compose</strong> sur un seul ordinateur portable, selon une <strong>architecture Lambda</strong>.</p>
-  <p>Le pipeline complet a été exécuté avec succès (12 tâches sur 12) et 8,87 millions de trajets réels ont été traités. Le modèle fonctionne et est suivi, mais il ne bat pas encore nettement la méthode de référence (la « persistance ») : il lui faut davantage d'historique réel. Ce rapport présente la démarche, l'architecture, la réalisation, les résultats vérifiés et les limites du projet.</p>
+  <p>Le pipeline complet a été exécuté avec succès (12 tâches sur 12) et 8,87 millions de trajets réels ont été traités. Le modèle fonctionne et est suivi, mais il ne bat pas encore la méthode de référence (la « persistance ») : il lui faut davantage d'historique réel. Ce rapport présente la démarche, l'architecture, la réalisation, les résultats vérifiés et les limites du projet.</p>
   <div class="box sky small"><b>Mots-clés :</b> Big Data, architecture Lambda, Kafka Connect, Delta Lake, Great Expectations, Spark, MLlib, Airflow, MLflow, Superset, Grafana, RGPD.</div>
 </section>
 
@@ -379,7 +379,7 @@ pre .c{color:#5B6B73}
   </ul>
   <figure>
     <img src="../img/mlflow_run_crop.png" alt="Essai h60 dans MLflow" style="width:62%;margin:0 auto">
-    <figcaption data-fig>MLflow : détails de l'essai du modèle à +60 min lancé par Airflow le 20/12/2026 (statut Finished, durée 2 min 30, modèle enregistré <code>bikeflow_h60</code> version 3 ; métriques enregistrées : RMSE 5,895, MAE 3,573)</figcaption>
+    <figcaption data-fig>MLflow : détails de l'essai du modèle à +60 min lancé par Airflow le 20/12/2026 (statut Finished, durée 3 min, modèle enregistré <code>bikeflow_h60</code> version 4 ; métriques enregistrées : RMSE 4,182, MAE 2,451)</figcaption>
   </figure>
 
   <h2 id="s7-7"><span class="n">7.7</span>Orchestration avec Airflow</h2>
@@ -453,14 +453,14 @@ pre .c{color:#5B6B73}
   <h2 id="s8-1"><span class="n">8.1</span>Superset : le tableau de bord métier</h2>
   <figure>
     <img src="../img/superset_dashboard.png" alt="Tableau de bord Superset complet">
-    <figcaption data-fig>Tableau de bord Superset « BikeFlow — pilotage des stations et prévisions » (capture du 20/12/2026, 16:40 UTC)</figcaption>
+    <figcaption data-fig>Tableau de bord Superset « BikeFlow — pilotage des stations et prévisions » (capture du 20/12/2026, 21:05 UTC)</figcaption>
   </figure>
   <p>Le tableau de bord se lit de haut en bas, en quatre questions :</p>
   <ol>
-    <li><strong>Quelle est la situation ?</strong> Deux grands nombres : 324 stations vides et 226 stations pleines au dernier relevé.</li>
+    <li><strong>Quelle est la situation ?</strong> Deux grands nombres : 337 stations vides et 194 stations pleines au dernier relevé.</li>
     <li><strong>Le modèle est-il fiable ?</strong> Erreur moyenne du modèle (vert) comparée à la persistance (gris), à +30 et +60 min. Les valeurs sont celles de l'ensemble des prévisions évaluées, comme en section 9.2.</li>
     <li><strong>Où et quand ?</strong> Une carte de chaleur montre, pour les 15 quartiers les plus touchés, la part du temps où leurs stations sont vides, heure par heure.</li>
-    <li><strong>Que faire ?</strong> La liste des 316 stations à risque dans 30 minutes, avec leur nom, leur stock actuel et les prévisions.</li>
+    <li><strong>Que faire ?</strong> La liste des 602 stations à risque dans 30 minutes, avec leur nom, leur stock actuel et les prévisions.</li>
   </ol>
   <figure>
     <img src="../img/superset_chart_4.png" alt="Carte de chaleur des ruptures">
@@ -489,7 +489,7 @@ pre .c{color:#5B6B73}
   <div class="kpis">
     <div class="kpi"><b>12 / 12</b><span>tâches Airflow réussies le 19/12 (01:26 → 02:37 UTC)</span></div>
     <div class="kpi"><b>24 / 24</b><span>tests automatiques réussis</span></div>
-    <div class="kpi"><b>2&nbsp;497</b><span>stations avec une prévision, dont 316 à risque</span></div>
+    <div class="kpi"><b>2 497</b><span>stations avec une prévision, dont 602 à risque</span></div>
     <div class="kpi"><b>8,87 M</b><span>trajets réels traités par le chemin batch</span></div>
   </div>
   <table>
@@ -502,13 +502,13 @@ pre .c{color:#5B6B73}
       <tr><td>Messages <code>gbfs.station_status</code></td><td class="num">4&nbsp;353&nbsp;257</td><td>dans Kafka au moment de la capture</td></tr>
       <tr><td>Cube <code>station_hour_cube</code></td><td class="num">514&nbsp;981</td><td>batch 396&nbsp;457 · speed 92&nbsp;355 · les deux 26&nbsp;169</td></tr>
       <tr><td>Stations suivies en direct</td><td class="num">2&nbsp;721</td><td>2&nbsp;521 réelles + 200 simulées</td></tr>
-      <tr><td>Prévisions publiées</td><td class="num">2&nbsp;497</td><td>le 20/12, toutes réelles ; 316 à risque à +30 min</td></tr>
+      <tr><td>Prévisions publiées</td><td class="num">2 497</td><td>le 20/12 à 20:56 UTC, toutes réelles ; 602 à risque à +30 min</td></tr>
       <tr><td>Tables du catalogue</td><td class="num">15</td><td>4 Bronze, 5 Silver, 6 Gold</td></tr>
     </tbody>
   </table>
 
   <h2 id="s9-2"><span class="n">9.2</span>Qualité des prévisions</h2>
-  <p>Le dernier entraînement, lancé par le DAG le 20/12/2026 sur les 7 derniers jours, a utilisé <strong>301&nbsp;014 lignes</strong> pour apprendre et <strong>76&nbsp;470</strong> pour tester. Deux mesures d'erreur, en nombre de vélos, sont calculées : la <strong>RMSE</strong> (racine de l'erreur quadratique moyenne, qui pénalise fort les grosses erreurs) et la <strong>MAE</strong> (erreur absolue moyenne).</p>
+  <p>Le dernier entraînement, lancé par le DAG le 20/12/2026 à 20:25 UTC sur les 7 derniers jours, a utilisé <strong>318&nbsp;836 lignes</strong> pour apprendre et <strong>82&nbsp;584</strong> pour tester. Deux mesures d'erreur, en nombre de vélos, sont calculées : la <strong>RMSE</strong> (racine de l'erreur quadratique moyenne, qui pénalise fort les grosses erreurs) et la <strong>MAE</strong> (erreur absolue moyenne).</p>
   <figure>
 <svg viewBox="0 0 1000 330" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, sans-serif">
   <g font-size="15">
@@ -528,17 +528,17 @@ pre .c{color:#5B6B73}
   </g>
   <!-- panneau 1 : RMSE -->
   <g>
-    <path d="M70,280 V132.2 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#0E9F6E"/>
-    <path d="M124,280 V144.2 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#64748B"/>
-    <path d="M210,280 V107.3 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#0E9F6E"/>
-    <path d="M264,280 V105.2 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#64748B"/>
+    <path d="M70,280 V177.0 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#0E9F6E"/>
+    <path d="M124,280 V196.5 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#64748B"/>
+    <path d="M210,280 V158.5 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#0E9F6E"/>
+    <path d="M264,280 V181.2 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#64748B"/>
   </g>
   <!-- panneau 2 : MAE test -->
   <g>
-    <path d="M390,280 V200.0 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#0E9F6E"/>
-    <path d="M444,280 V218.3 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#64748B"/>
-    <path d="M530,280 V176.9 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#0E9F6E"/>
-    <path d="M584,280 V191.9 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#64748B"/>
+    <path d="M390,280 V226.3 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#0E9F6E"/>
+    <path d="M444,280 V239.8 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#64748B"/>
+    <path d="M530,280 V210.5 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#0E9F6E"/>
+    <path d="M584,280 V227.9 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#64748B"/>
   </g>
   <!-- panneau 3 : MAE a posteriori -->
   <g>
@@ -548,8 +548,8 @@ pre .c{color:#5B6B73}
     <path d="M904,280 V248.0 a4,4 0 0 1 4,-4 h44 a4,4 0 0 1 4,4 V280 z" fill="#64748B"/>
   </g>
   <g font-size="14.5" fill="#0B1F24" text-anchor="middle" font-weight="700">
-    <text x="96" y="122">5,06</text><text x="150" y="134">4,66</text><text x="236" y="97">5,89</text><text x="290" y="95">5,96</text>
-    <text x="416" y="190">2,80</text><text x="470" y="208">2,19</text><text x="556" y="167">3,57</text><text x="610" y="182">3,07</text>
+    <text x="96" y="167">3,57</text><text x="150" y="186">2,92</text><text x="236" y="148">4,18</text><text x="290" y="171">3,43</text>
+    <text x="416" y="216">1,92</text><text x="470" y="230">1,47</text><text x="556" y="200">2,45</text><text x="610" y="218">1,87</text>
     <text x="736" y="202">2,39</text><text x="790" y="227">1,56</text><text x="876" y="203">2,37</text><text x="930" y="238">1,20</text>
   </g>
   <g font-size="14.5" fill="#3B4A50" text-anchor="middle">
@@ -559,23 +559,23 @@ pre .c{color:#5B6B73}
   </g>
   <text x="40" y="325" font-size="13" fill="#55656D">Erreur en nombre de vélos (plus bas = meilleur). Même échelle pour les trois panneaux.</text>
 </svg>
-    <figcaption data-fig>Erreurs du modèle et de la persistance : jeu de test du 20/12/2026 et prévisions déjà publiées, évaluées après coup le 20/12 (209 à +30 min, 5&nbsp;150 à +60 min)</figcaption>
+    <figcaption data-fig>Erreurs du modèle et de la persistance : jeu de test de l'entraînement du 20/12/2026 (20:25 UTC) et prévisions publiées le 20/12 à 14:45 avec le modèle précédent, évaluées après coup (209 à +30 min, 5&nbsp;150 à +60 min)</figcaption>
   </figure>
   <table>
-    <caption data-tab>Résultats de l'entraînement du 20/12/2026 (jeu de test)</caption>
+    <caption data-tab>Résultats de l'entraînement du 20/12/2026, 20:25 UTC (jeu de test)</caption>
     <thead><tr><th>Horizon</th><th class="num">RMSE modèle</th><th class="num">RMSE persistance</th><th class="num">MAE modèle</th><th class="num">MAE persistance</th><th class="num">R²</th></tr></thead>
     <tbody>
-      <tr><td>+30 min</td><td class="num">5,06</td><td class="num">4,66</td><td class="num">2,80</td><td class="num">2,19</td><td class="num">0,880</td></tr>
-      <tr><td>+60 min</td><td class="num">5,89</td><td class="num">5,96</td><td class="num">3,57</td><td class="num">3,07</td><td class="num">0,837</td></tr>
+      <tr><td>+30 min</td><td class="num">3,57</td><td class="num">2,92</td><td class="num">1,92</td><td class="num">1,47</td><td class="num">0,943</td></tr>
+      <tr><td>+60 min</td><td class="num">4,18</td><td class="num">3,43</td><td class="num">2,45</td><td class="num">1,87</td><td class="num">0,922</td></tr>
     </tbody>
   </table>
   <div class="box warn"><div class="ttl">Lecture honnête des résultats</div>
   <ul>
-    <li>En <strong>RMSE</strong>, le modèle fait à peine mieux que la persistance à +60 min (−1,1 %) et moins bien à +30 min (+8,5 %).</li>
+    <li>En <strong>RMSE</strong>, le modèle fait moins bien que la persistance aux deux horizons : erreur plus élevée d'environ 22 % (+22,3 % à +30 min, +22,1 % à +60 min).</li>
     <li>En <strong>MAE</strong>, la persistance reste meilleure aux deux horizons, et l'écart est plus net sur les prévisions évaluées après coup.</li>
     <li>Conclusion : le modèle <strong>ne bat pas encore la persistance</strong>. Le R² élevé ne suffit pas : il traduit surtout le fait que le stock actuel explique déjà bien le stock futur.</li>
   </ul></div>
-  <p>Plusieurs causes l'expliquent. L'historique de disponibilité réelle ne couvre encore que quelques jours, et une partie de l'historique d'entraînement est simulée. De plus, jusqu'au 19/12, les relevés réels étaient horodatés à la dernière modification de la station plutôt qu'à l'heure du relevé. Ce défaut est corrigé, et l'entraînement du 20/12 inclut des relevés bien datés ; il donne des résultats proches du premier entraînement du 19/12 (RMSE 4,98 et 6,11). L'historique réel reste trop court pour conclure, d'autant qu'une mise en veille du poste a interrompu la collecte pendant dix heures le 20/12.</p>
+  <p>Plusieurs causes l'expliquent. L'historique de disponibilité réelle ne couvre encore que quelques jours, et une partie de l'historique d'entraînement est simulée. De plus, jusqu'au 19/12, les relevés réels étaient horodatés à la dernière modification de la station plutôt qu'à l'heure du relevé ; ce défaut est corrigé. Enfin, le résultat dépend beaucoup de la période testée : l'entraînement du même jour à 13:40 donnait un RMSE de 5,06 et 5,89, légèrement meilleur que la persistance à +60 min (5,96), et celui du 19/12 un RMSE de 4,98 et 6,11. L'historique réel reste trop court pour conclure.</p>
   <h2 id="s9-3"><span class="n">9.3</span>Réponse à la problématique</h2>
   <p>BikeFlow répond déjà à une partie de la question : il signale en continu les stations vides et pleines, montre où et quand les ruptures se produisent, et publie une liste de stations à risque. En revanche, il ne permet pas encore de prévoir les ruptures <strong>mieux qu'une règle simple</strong>. La chaîne est prête : ré-entraîner le modèle sur plusieurs semaines de relevés réels est la prochaine étape, et le DAG le fera chaque jour automatiquement.</p>
 </section>

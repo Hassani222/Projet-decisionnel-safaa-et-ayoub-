@@ -21,19 +21,20 @@
 
 ## Résultats ML (à citer tels quels dans le rapport)
 
-Entraînement du 20/12, 13:40 UTC (DAG, `--days 7`), 301 014 lignes d'entraînement / 76 470 de test, découpage temporel
-(MLflow : `h30` 40d983df, `h60` 47a93033, enregistrés `bikeflow_h30` / `bikeflow_h60` v3) :
+Entraînement final du 20/12, 20:25 UTC (DAG, `--days 7`), 411 209 lignes : 318 836 d'entraînement / 82 584 de test, découpage temporel
+(MLflow : essai parent `train-20261220-2025` 3fdc90b3, `h30` 15782a56, `h60` a320d5d3, enregistrés `bikeflow_h30` / `bikeflow_h60` v4) :
 
 | Horizon | RMSE modèle | RMSE persistance | MAE modèle | MAE persistance | R² | Gain RMSE |
 |---|---|---|---|---|---|---|
-| +30 min | 5,06 | 4,66 | 2,80 | 2,19 | 0,880 | −8,5 % |
-| +60 min | 5,89 | 5,96 | 3,57 | 3,07 | 0,837 | +1,1 % |
+| +30 min | 3,57 | 2,92 | 1,92 | 1,47 | 0,943 | −22,3 % |
+| +60 min | 4,18 | 3,43 | 2,45 | 1,87 | 0,922 | −22,1 % |
 
-Pour mémoire, entraînement du 19/12 (364 364 / 92 202 lignes) : RMSE 4,98 vs 4,77 (+30 min), 6,11 vs 6,38 (+60 min) ; MAE 2,87 vs 2,36 et 3,93 vs 3,53.
+Pour mémoire, entraînement du 20/12 à 13:40 (301 014 / 76 470 lignes, v3) : RMSE 5,06 vs 4,66 (+30 min), 5,89 vs 5,96 (+60 min) ;
+MAE 2,80 vs 2,19 et 3,57 vs 3,07. Entraînement du 19/12 (364 364 / 92 202 lignes) : RMSE 4,98 vs 4,77 (+30 min), 6,11 vs 6,38 (+60 min) ; MAE 2,87 vs 2,36 et 3,93 vs 3,53.
 
 Évaluation des prévisions passées (`prediction_quality`, calculée le 20/12 à 16:10 UTC) : MAE 2,39 vs 1,56 (+30 min, 209 prévisions), 2,37 vs 1,20 (+60 min, 5 150 prévisions, dont les 2 497 du nouveau modèle). Le graphique Superset « Erreur moyenne » faisait la moyenne simple de toutes les lignes (quartier × heure, plus la ligne TOUS) et affichait 2,2 / 1,3 et 2,3 / 1,2 ; il est filtré sur `neighborhood = 'TOUS'` depuis le 20/12 16:39 UTC (`repair_dashboard.py`, zip réexporté) et affiche ces chiffres globaux.
 **Le modèle ne bat pas la persistance.** Causes probables : historique surtout simulé ; relevés réels horodatés jusqu'ici au dernier changement
-(`last_reported`) au lieu de l'heure du relevé (corrigé le 19/12, voir n° 9). Prévisions publiées le 19/12 : 2 697 stations dont 2 497 réelles, 420 à risque. Prévisions publiées (chiffres actuels du rapport) le 20/12 à 14:59 UTC par le nouveau modèle (relevés de 14:45) : 2 497 stations, toutes réelles (le simulateur, relancé à 14:08, n'avait pas encore 60 min d'historique), 316 à risque à +30 min (299 vont se vider, 17 se remplir).
+(`last_reported`) au lieu de l'heure du relevé (corrigé le 19/12, voir n° 9). Prévisions publiées le 19/12 : 2 697 stations dont 2 497 réelles, 420 à risque. Prévisions publiées le 20/12 à 14:59 UTC par le modèle v3 (relevés de 14:45) : 2 497 stations, toutes réelles (le simulateur, relancé à 14:08, n'avait pas encore 60 min d'historique), 316 à risque à +30 min (299 vont se vider, 17 se remplir). **Prévisions finales (chiffres du rapport)** publiées le 20/12 à 20:56 UTC par les modèles v4 (relevés de 20:53) : 2 497 stations, toutes réelles, 602 à risque à +30 min (564 vont se vider, 38 se remplir).
 
 ## Anomalies trouvées et corrigées
 
@@ -67,13 +68,13 @@ lancez par phases** : ingestion + speed + Grafana d'abord ; Airflow seulement po
 3. Ouvrir le dashboard Superset (Ctrl+F5) et confirmer que les 6 graphiques s'affichent ; supprimer les graphiques d'essai « kpi » et « prediction_quality » s'ils ne servent pas.
 4. Rapport : `docs/livrables/01_Rapport/BikeFlow_Rapport.pdf` (20 pages, captures réelles du 20/12, chiffres de ce document,
    exigences fonctionnelles et techniques, références) ; sources dans `docs/livrables/sources/`.
-   Chiffres ML à mettre à jour après le prochain entraînement.
+   Chiffres de l'entraînement final du 20/12 à 20:25 UTC et des prévisions de 20:56 UTC (voir le n° 9 ci-dessous).
 5. Présentation : `docs/livrables/02_Presentation/BikeFlow_Soutenance.pptx` (14 diapositives dont « Méthodologie ML » et « RGPD et gouvernance »,
    logo EMSI, notes d'orateur, transitions et animations), rendu vérifié dans PowerPoint.
 6. Guide de démonstration : `docs/DEMO.md` et `docs/livrables/03_Demonstration/BikeFlow_Guide_Demonstration.pdf` (commandes exactes,
    sorties réelles du 20/12, erreurs fréquentes). Fiche de contribution : `docs/FICHE_CONTRIBUTION.md` et
    `docs/livrables/04_Fiche_contribution/BikeFlow_Fiche_Contribution.pdf` (répartition 50/50 **proposée**, à confirmer par le binôme avant signature).
-   Dépôt Git local initialisé ; la publication sur GitHub reste à confirmer.
+   Dépôt publié sur GitHub le 20/12 (branche `main`).
 7. Airflow, incident du 20/12 : l'entraînement lancé à 01:45 UTC alors que Superset, Grafana et la couche speed tournaient a saturé la mémoire
    (tâche `train_model` sans signe de vie à 01:55), puis le DNS interne de Docker a lâché à 02:02 : le scheduler et le triggerer se sont arrêtés.
    Corrigé le 20/12 à 03:10 UTC : exécution `manual__2026-12-20T00:01:34` marquée en échec (`train_model` mort), **DAG mis en pause** pour qu'aucun
@@ -90,3 +91,14 @@ lancez par phases** : ingestion + speed + Grafana d'abord ; Airflow seulement po
    (12 tâches sur 12), DAG remis en pause, speed relancé à 16:21. `prediction_quality` à nouveau remplie (313 lignes). Captures Superset
    et MLflow refaites (16:40 et 15:59 UTC), rapport et présentation régénérés. Amélioration possible (non faite) : écrire `prediction_quality` et
    `predictions_latest` avec `pg.swap_table`, qui garde l'ancien contenu si l'écriture échoue.
+9. Exécution finale du 20/12, `manual__2026-12-20T18:05:09` (lancée depuis l'interface ; un doublon lancé à la même seconde a été
+   marqué en échec). `batch_trips` repris par Airflow (2e tentative) après une perte du DNS interne de Docker à 18:40 ; Superset,
+   Grafana, Kafka UI et le simulateur arrêtés à 19:14. `train_model` tué faute de mémoire à 19:36 (la couche speed occupait 2,9 Go),
+   puis scheduler et triggerer arrêtés. Réparé avec l'accord de l'utilisateur : speed arrêté à 20:21 UTC, Airflow redémarré,
+   entraînement réussi de 20:25 à 20:32 (modèles v4), exécution en succès à 20:47, DAG remis en pause ; `predict` y avait été sauté
+   (relevés pas à jour pendant l'arrêt de speed). Speed relancé à 20:49 et à jour à 20:53 ; `predict`, `evaluate_predictions` et
+   `publish_serving` relancés dans la même exécution (`airflow tasks run --local`) de 20:54 à 21:04, tableaux de bord arrêtés pendant
+   ces tâches : 2 497 prévisions (relevés de 20:53), 602 à risque. **État final vérifié vers 21:05 UTC** : 12 tâches sur 12 réussies,
+   DAG en pause, toutes les interfaces répondent (Superset, Grafana, Airflow, MLflow, Kafka UI, Kafka Connect), connecteurs RUNNING,
+   2 721 stations à jour en direct. Captures MLflow (20:45) et Superset (21:05) refaites ; la capture Grafana de 02:24 est conservée
+   (celle de 21:06 montrait surtout les incidents de la soirée).

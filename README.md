@@ -274,20 +274,24 @@ docker compose --profile tools up -d kafka-ui   # facultatif
 
 **Chaîne complète** : le DAG `bikeflow_lambda` a réussi ses 12 tâches le 19/12/2026 (01:26 → 02:37 UTC). Le 20/12, l'exécution
 `manual__2026-12-20T13:18:04` s'est terminée en succès (12 tâches sur 12) après une relance de `predict` et un redémarrage d'Airflow,
-tombé faute de mémoire (détail dans [`docs/CDC_AUDIT.md`](docs/CDC_AUDIT.md)). 24 tests automatiques réussis le 19/12.
+tombé faute de mémoire. L'exécution finale `manual__2026-12-20T18:05:09` a elle aussi réussi ses 12 tâches : entraînement à
+20:25 UTC, prévisions publiées à 20:56 UTC (détail et incidents dans [`docs/CDC_AUDIT.md`](docs/CDC_AUDIT.md)).
+24 tests automatiques réussis le 19/12.
 
-**Modèle** (entraînement du 20/12 par le DAG, 7 derniers jours, 301 014 lignes d'entraînement / 76 470 de test, découpage temporel) :
+**Modèle** (entraînement du 20/12 à 20:25 UTC par le DAG, 7 derniers jours, 318 836 lignes d'entraînement / 82 584 de test,
+découpage temporel ; modèles `bikeflow_h30` et `bikeflow_h60` version 4 dans MLflow) :
 
 | Horizon | RMSE modèle | RMSE persistance | MAE modèle | MAE persistance | R² |
 |---|---|---|---|---|---|
-| +30 min | 5,06 | 4,66 | 2,80 | 2,19 | 0,880 |
-| +60 min | 5,89 | 5,96 | 3,57 | 3,07 | 0,837 |
+| +30 min | 3,57 | 2,92 | 1,92 | 1,47 | 0,943 |
+| +60 min | 4,18 | 3,43 | 2,45 | 1,87 | 0,922 |
 
 Évaluation *a posteriori* des prévisions publiées (`prediction_quality`, 20/12) : MAE 2,39 contre 1,56 pour la persistance à +30 min
-(209 prévisions), 2,37 contre 1,20 à +60 min (5 150 prévisions). Prévisions publiées le 20/12 : 2 497 stations, dont 316 à risque à +30 min.
+(209 prévisions), 2,37 contre 1,20 à +60 min (5 150 prévisions). Prévisions publiées le 20/12 à 20:56 UTC par les modèles v4 : 2 497 stations, dont 602 à risque à +30 min.
 
 **Lecture honnête** : le modèle ne bat pas encore la persistance (« dans 30 minutes, la station aura autant de vélos que maintenant »).
-En RMSE il fait à peine mieux à +60 min (−1,1 %) et moins bien à +30 min ; en MAE la persistance reste meilleure aux deux horizons.
+Son erreur RMSE est plus élevée d'environ 22 % aux deux horizons, et la persistance reste meilleure en MAE. Le résultat dépend de
+la période testée : l'entraînement précédent (20/12, 13:40) faisait légèrement mieux qu'elle à +60 min (RMSE 5,89 contre 5,96).
 Le R² élevé traduit surtout le fait que le stock actuel explique déjà le stock futur. Cause principale : trop peu d'historique réel.
 
 ## 12. Limites du projet

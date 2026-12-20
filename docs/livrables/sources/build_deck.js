@@ -464,14 +464,14 @@ function slideML() {
   text(s, "La référence à battre : la persistance", 1.6, 4.68, 4.8, 0.55, { size: 18, bold: true, color: K.white, valign: "middle", name: "a6_reft" });
   text(s, "« Dans 30 minutes, la station aura autant de vélos que maintenant. » Un modèle n'est utile que s'il fait mieux que cette règle simple.",
     0.85, 5.35, 5.5, 0.9, { size: 14, color: T.soft, name: "a6_refd" });
-  const stats = [["379 857", "lignes utiles (7 jours)"], ["301 014", "lignes d'entraînement"], ["76 470", "lignes de test"], ["2", "modèles enregistrés (+30 et +60 min)"]];
+  const stats = [["411 209", "lignes utiles (7 jours)"], ["318 836", "lignes d'entraînement"], ["82 584", "lignes de test"], ["2", "modèles enregistrés (+30 et +60 min)"]];
   stats.forEach(([n, l], i) => {
     const x = 6.85 + (i % 2) * 2.98, y = 4.45 + Math.floor(i / 2) * 0.98;
     box(s, x, y, 2.9, 0.9, { fill: T.greenTint, name: `a7_c${i}` });
     text(s, n, x + 0.15, y, 1.3, 0.9, { size: 20, bold: true, color: K.green, font: HEAD, valign: "middle", name: `a7_n${i}` });
     text(s, l, x + 1.42, y, 1.4, 0.9, { size: 11, color: K.ink, valign: "middle", name: `a7_l${i}` });
   });
-  text(s, "Chiffres de l'entraînement lancé par Airflow le 20/12/2026 (essai MLflow train-20261220-1340).", 0.6, 6.48, 12.1, 0.3,
+  text(s, "Chiffres de l'entraînement lancé par Airflow le 20/12/2026 à 20:25 UTC (essai MLflow train-20261220-2025).", 0.6, 6.48, 12.1, 0.3,
     { size: 11, color: T.muted, name: "a8_src" });
   s.addNotes(
     "Voici comment nous construisons le modèle de prévision.\n" +
@@ -480,7 +480,7 @@ function slideML() {
     "Trois : le découpage est temporel. On apprend sur les 80 % les plus anciens et on teste sur les 20 % les plus récents, avec un trou de 60 minutes pour qu'aucune information du futur ne fuie.\n" +
     "Quatre : un modèle GBT de Spark MLlib par horizon, 30 et 60 minutes.\n" +
     "Cinq : chaque modèle est comparé à la persistance, « dans 30 minutes ce sera comme maintenant », et tout est enregistré dans MLflow.\n" +
-    "Le dernier entraînement a utilisé 301 014 lignes pour apprendre et 76 470 pour tester.");
+    "Le dernier entraînement a utilisé 318 836 lignes pour apprendre et 82 584 pour tester.");
 }
 
 function slideRGPD() {
@@ -526,18 +526,18 @@ function slide11() {
     text(s, l, x + 1.38, 1.62, 1.4, 0.78, { size: 12, color: K.ink, valign: "middle", name: `a1_l${i}` });
   });
   s.addChart(pres.charts.BAR, [
-    { name: "Modèle", labels: ["+30 min", "+60 min"], values: [5.06, 5.89] },
-    { name: "Persistance", labels: ["+30 min", "+60 min"], values: [4.66, 5.96] },
+    { name: "Modèle", labels: ["+30 min", "+60 min"], values: [3.57, 4.18] },
+    { name: "Persistance", labels: ["+30 min", "+60 min"], values: [2.92, 3.43] },
   ], {
     x: 0.6, y: 2.6, w: 5.9, h: 3.35, barDir: "col", barGrouping: "clustered", barGapWidthPct: 60,
     chartColors: ["0E9F6E", "64748B"], showLegend: true, legendPos: "t", legendFontSize: 12, legendFontFace: "+mn-lt", legendColor: "0B1F24",
     showTitle: true, title: "Erreur RMSE en vélos (plus bas = meilleur)", titleFontSize: 14, titleColor: "0B1F24", titleFontFace: "+mn-lt",
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.00", dataLabelFontSize: 12, dataLabelColor: "0B1F24", dataLabelFontFace: "+mn-lt",
     catAxisLabelColor: "0B1F24", catAxisLabelFontSize: 13, catAxisLabelFontFace: "+mn-lt", catAxisLineShow: true,
-    valAxisLabelColor: "64748B", valAxisLabelFontSize: 11, valAxisLabelFontFace: "+mn-lt", valAxisMinVal: 0, valAxisMaxVal: 7, valAxisMajorUnit: 1,
+    valAxisLabelColor: "64748B", valAxisLabelFontSize: 11, valAxisLabelFontFace: "+mn-lt", valAxisMinVal: 0, valAxisMaxVal: 5, valAxisMajorUnit: 1,
     valGridLine: { color: "E2E8F0", size: 0.75 }, catGridLine: { style: "none" }, objectName: "a2_chart",
   });
-  text(s, "En RMSE, le modèle fait à peine mieux à +60 min (−1,1 %), pas à +30 min. En MAE, la persistance reste meilleure.", 0.6, 6.02, 5.9, 0.62,
+  text(s, "La persistance reste meilleure aux deux horizons : RMSE du modèle plus élevée d'environ 22 %, MAE aussi.", 0.6, 6.02, 5.9, 0.62,
     { size: 14, bold: true, color: K.ink, name: "a2_cap" });
   const lists = [
     [2.6, T.orangeTint, K.orange, "LuTriangleAlert", "Limites", ["Une seule machine (8,7 Go pour Docker) : lancement par phases", "Peu d'historique réel pour entraîner le modèle", "Kafka sans chiffrement ni authentification (poste local)"], "a3"],
@@ -553,7 +553,7 @@ function slide11() {
   s.addNotes(
     "Côté résultats : le DAG complet a réussi, les 24 tests automatiques passent, et 2 497 stations ont une prévision.\n" +
     "Pour juger le modèle, nous le comparons à la persistance, c'est-à-dire « dans une heure, ce sera comme maintenant ». Un modèle n'est utile que s'il fait mieux.\n" +
-    "En RMSE, notre modèle fait à peine mieux à 60 minutes (1,1 % d'erreur en moins), mais pas à 30 minutes. Sur l'erreur moyenne absolue (MAE), la persistance reste meilleure aux deux horizons. Nous le disons clairement : le modèle n'est pas encore meilleur que la référence, car nous avons peu d'historique réel.\n" +
+    "Au dernier entraînement, l'erreur RMSE de notre modèle est plus élevée d'environ 22 % que celle de la persistance, à 30 comme à 60 minutes, et la persistance reste aussi meilleure en erreur moyenne absolue (MAE). Un entraînement précédent, sur une autre période, faisait légèrement mieux qu'elle à 60 minutes : le résultat dépend de la période testée. Nous le disons clairement : le modèle n'est pas encore meilleur que la référence, car nous avons peu d'historique réel.\n" +
     "Les limites : tout tourne sur une seule machine, il faut donc lancer les services par phases ; l'historique réel est encore court ; et Kafka n'est pas chiffré, ce qui convient à un poste local mais pas à la production. En chemin, nous avons aussi corrigé le format des messages Kafka Connect et l'horodatage des relevés.\n" +
     "Pour la suite : plus d'historique réel, les vrais quartiers de New York et la sécurisation de Kafka.");
 }
